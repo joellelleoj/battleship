@@ -144,6 +144,7 @@ public class ShipPlacement {
     // confirm button action listener
     // button can only be seen after all 10 placements
     // goes to CoinToss() 
+    // !!!!! when confirming, the placement grid should be saved/used for board()
     private void confirmPlacement() {
         if (isOnePlayerMode) {
             savePlacement(playerOneShipGrid);
