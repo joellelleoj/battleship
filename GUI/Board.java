@@ -74,8 +74,8 @@ public class Board {
         for (int i = 0; i < 10; i++) {
             JLabel rowLabel = new JLabel(rowLabels[i], SwingConstants.CENTER);
             rowLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = 0;
-            gbc.gridy = i + 1;
+            gbc.gridx = i + 1;
+            gbc.gridy = 0;
             gridPanel.add(rowLabel, gbc);
         }
 
@@ -83,8 +83,8 @@ public class Board {
         for (int j = 0; j < 10; j++) {
             JLabel colLabel = new JLabel(Integer.toString(j + 1), SwingConstants.CENTER);
             colLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = j + 1;
-            gbc.gridy = 0;
+            gbc.gridx = 0;
+            gbc.gridy = j + 1;
             gridPanel.add(colLabel, gbc);
         }
 
