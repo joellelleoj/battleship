@@ -58,16 +58,16 @@ public class ShipPlacement {
         for (int a = 0; a < 10; a++) {
             JLabel rowLabel = new JLabel(rowLabels[a], SwingConstants.CENTER);
             rowLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = 0;
-            gbc.gridy = a + 1;
+            gbc.gridx = a + 1;
+            gbc.gridy = 0;
             gridPanel.add(rowLabel, gbc);
         }
 
         for (int b = 0; b < 10; b++) {
             JLabel colLabel = new JLabel(Integer.toString(b + 1), SwingConstants.CENTER);
             colLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = b + 1;
-            gbc.gridy = 0;
+            gbc.gridx = 0;
+            gbc.gridy = b + 1;
             gridPanel.add(colLabel, gbc);
         }
 
