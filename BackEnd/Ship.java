@@ -7,7 +7,7 @@ public class Ship {
 	//Attributes:
 	private int size;
 	private int hitCounter; 
-	private List<int[]> coordinates; 
+	private List<Object[]> coordinates; 
 	private boolean isHorizontal;
 	
 	//Constructor:
@@ -44,7 +44,7 @@ public class Ship {
 		return size;
 	}
 	
-	public List<int[]> getCoordinates()
+	public List<Object[]> getCoordinates()
 	{
 		return coordinates;
 	}
@@ -55,7 +55,7 @@ public class Ship {
 	}
 	
 	//Setters:
-	public void setCoordinates(List<int[]> coordinates)
+	public void setCoordinates(List<Object[]> coordinates)
 	{
 		this.coordinates = coordinates;
 	}
