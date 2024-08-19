@@ -76,7 +76,8 @@ public class GameOverController {
         @Override
         public void actionPerformed(ActionEvent e) {
             view.disposeWindow();
-            new StartController(new StartView());
+            StartView startView = new StartView();
+            new StartController(startView);
         }
     }
 }
