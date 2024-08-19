@@ -24,6 +24,20 @@ public class PlacementController {
     private boolean isHorizontal = true;
     private int[] shipSizes = {5, 4, 4, 3, 3, 3, 2, 2, 2, 2};
     private int currentShipIndex = 0;
+    
+    private String[] shipDescriptions = {
+    	    "Battleship (5 spaces)",
+    	    "Cruiser (4 spaces)",
+    	    "Cruiser (4 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)"
+    	};
+
 
     public PlacementController(ShipPlacementView player1View, Player player1, Player player2) {
         this.player1View = player1View;
@@ -33,6 +47,7 @@ public class PlacementController {
         this.currentView = player1View;
         this.placementHistory = new Stack<>();
         initController(player1View);
+        updateShipDescription();
     }
 
     private void initController(ShipPlacementView view) {
@@ -58,6 +73,7 @@ public class PlacementController {
                 currentView.getGridButtons()[row][col].setBackground(Color.WHITE);
             }
             currentShipIndex--;
+            updateShipDescription();
             currentView.getConfirmButton().setVisible(false);
         }
     }
@@ -74,10 +90,20 @@ public class PlacementController {
             currentShipIndex = 0;
             placementHistory.clear();
             initController(player2View);
+            updateShipDescription();
         } else {
             // Proceed to the next step, e.g., Coin Toss or Game Start
             currentView.disposeWindow();
             new CoinTossController(player1, player2, player2 == null);        }
+    }
+    
+    private void updateShipDescription() {
+        if (currentShipIndex < shipDescriptions.length) {
+            currentView.setShipName("Placing: " + shipDescriptions[currentShipIndex]);
+            } else {
+            currentView.setShipName("All ships placed. Ready to confirm.");
+            currentView.showConfirmButton();
+        }
     }
 
     private class ShipPlacementHandler implements ActionListener {
@@ -94,9 +120,10 @@ public class PlacementController {
             if (canPlaceShip(row, col, shipSize)) {
                 placeShip(row, col, shipSize);
                 currentShipIndex++;
+                updateShipDescription();
                 if (currentShipIndex >= shipSizes.length) {
                     currentView.showConfirmButton();
-                }
+                } 
             } else {
                 JOptionPane.showMessageDialog(currentView.getWindow(),
                         "Invalid placement. Ships must not overlap and must be within the grid.",
