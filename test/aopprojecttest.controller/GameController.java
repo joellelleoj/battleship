@@ -57,8 +57,9 @@ public class GameController {
         }
         currentButtons[row][col].setEnabled(false); // Disable button after clicking
         currentButtons[row][col].removeMouseListener(currentButtons[row][col].getMouseListeners()[0]);
-        if (opponent.getGrid().allShipsSunk() || currentPlayer.hasAllShipsSunk()) {
-            endGame(currentPlayer.getName() + " Wins!");
+       
+        if (currentPlayer.hasAllShipsSunk()) {
+        	endGame(currentPlayer.getName() + " Wins!");
         } else {
             switchTurn();
         }
@@ -82,6 +83,6 @@ public class GameController {
 
     private void endGame(String winnerName) {
         new GameOverView(winnerName);
-        boardView.disposeWindow();
+       // boardView.disposeWindow();
     }
 }
