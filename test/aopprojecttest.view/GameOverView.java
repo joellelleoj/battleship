@@ -35,7 +35,7 @@ public class GameOverView {
 	        });
 	        
 	        // creates winner label
-	        JLabel winnerLabel = new JLabel(winnerName + " has won the game!", SwingConstants.CENTER);
+	        JLabel winnerLabel = new JLabel(winnerName, SwingConstants.CENTER);
 	        winnerLabel.setFont(new Font("Monospaced", Font.BOLD, 20));
 	        winnerLabel.setForeground(new Color(255, 51, 153));
 	        window.add(winnerLabel, BorderLayout.CENTER);
