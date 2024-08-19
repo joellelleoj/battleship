@@ -1,6 +1,9 @@
 package aopprojecttest.view;
 
 import javax.swing.*;
+
+import aopprojecttest.controller.StartController;
+
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -11,6 +14,7 @@ public class ShipPlacementView {
     private JButton rotateButton;
     private JButton undoButton;
     private JButton confirmButton;
+    private JLabel shipDescriptionLabel;
     
     public ShipPlacementView(String name) {
     	window = new JFrame();
@@ -25,9 +29,20 @@ public class ShipPlacementView {
     	window.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
             	window.dispose();
-                new StartView();     // closing window returns user to start window
+            	StartView startView = new StartView();
+                new StartController(startView);     // closing window returns user to start window
             }
         });
+    	
+    	// ship name label
+    	JPanel descriptionPanel = new JPanel();
+        descriptionPanel.setBackground(new Color(255, 204, 229));
+        shipDescriptionLabel = new JLabel();
+        shipDescriptionLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
+        shipDescriptionLabel.setForeground(new Color(255, 51, 153));
+        descriptionPanel.add(shipDescriptionLabel);
+        window.add(descriptionPanel, BorderLayout.NORTH);
+
         
      // grid and labels panel
         JPanel gridPanel = new JPanel(new GridBagLayout());
@@ -79,6 +94,7 @@ public class ShipPlacementView {
 
          window. add(gridPanel, BorderLayout.CENTER);
          window.add(controlPanel, BorderLayout.SOUTH);
+         
          window.setVisible(true);
          
             }
@@ -118,5 +134,9 @@ public class ShipPlacementView {
          public void disposeWindow() {
              window.dispose();
          }
+         
+         public void setShipName(String shipName) {
+        	    shipDescriptionLabel.setText(shipName);
+        	}
      }
 
