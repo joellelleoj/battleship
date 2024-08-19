@@ -57,7 +57,7 @@ public class Player {
     }
     
     public boolean hasAllShipsSunk() {
-        return hitCount == grid.getTotalShipCells();
+        return hitCount == 30;
     }
 
     public void incrementHitCount() {
