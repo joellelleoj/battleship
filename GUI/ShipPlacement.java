@@ -10,6 +10,7 @@ public class ShipPlacement {
     private JFrame window;
     private JButton[][] buttons = new JButton[10][10];
     private JButton confirmButton;
+    private JLabel shipDescriptionLabel;
 
     private int[][] playerOneShipGrid = new int[10][10];
     private int[][] playerTwoShipGrid = new int[10][10];
@@ -21,6 +22,19 @@ public class ShipPlacement {
     private int currentPlayer = 1;
     private int[] shipSizes = {5, 4, 4, 3, 3, 3, 2, 2, 2, 2};
     private int currentShipIndex = 0;
+    
+    private String[] shipDescriptions = {
+    	    "Battleship (5 spaces)",
+    	    "Cruiser (4 spaces)",
+    	    "Cruiser (4 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Destroyer (3 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)",
+    	    "Submarine (2 spaces)"
+    	};
 
     private Stack<Placement> placementHistory = new Stack<>();
 
@@ -35,7 +49,7 @@ public class ShipPlacement {
         // creates general window 
         window = new JFrame("Player 1: Place Your Ships");
         window.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        window.setSize(500, 600);
+        window.setSize(500, 625);
         window.setResizable(false);
         window.setLocationRelativeTo(null);
         window.getContentPane().setBackground(new Color(255, 204, 229));
@@ -47,6 +61,15 @@ public class ShipPlacement {
                 new startWindow();     // closing window returns user to start window
             }
         });
+        
+        //adds the ship desc text above the grid
+        JPanel descriptionPanel = new JPanel();
+        descriptionPanel.setBackground(new Color(255, 204, 229));
+        shipDescriptionLabel = new JLabel();
+        shipDescriptionLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
+        shipDescriptionLabel.setForeground(new Color(255, 51, 153));
+        descriptionPanel.add(shipDescriptionLabel);
+        window.add(descriptionPanel, BorderLayout.NORTH);
 
         // grid and labels panel
         JPanel gridPanel = new JPanel(new GridBagLayout());
@@ -58,16 +81,16 @@ public class ShipPlacement {
         for (int a = 0; a < 10; a++) {
             JLabel rowLabel = new JLabel(rowLabels[a], SwingConstants.CENTER);
             rowLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = a + 1;
-            gbc.gridy = 0;
+            gbc.gridx = 0;
+            gbc.gridy = a + 1;
             gridPanel.add(rowLabel, gbc);
         }
 
         for (int b = 0; b < 10; b++) {
             JLabel colLabel = new JLabel(Integer.toString(b + 1), SwingConstants.CENTER);
             colLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
-            gbc.gridx = 0;
-            gbc.gridy = b + 1;
+            gbc.gridx = b + 1;
+            gbc.gridy = 0;
             gridPanel.add(colLabel, gbc);
         }
 
@@ -133,9 +156,22 @@ public class ShipPlacement {
 
         window.add(gridPanel, BorderLayout.CENTER);
         window.add(controlPanel, BorderLayout.SOUTH);
+        
+        updateShipDescription();
+
 
         window.setVisible(true);
     }
+    
+    //@daria -->this method updates the name of the ship according to the placement steps
+    private void updateShipDescription() {
+        if (currentShipIndex < shipDescriptions.length) {
+            shipDescriptionLabel.setText("Placing: " + shipDescriptions[currentShipIndex]);
+        } else {
+            shipDescriptionLabel.setText("All ships placed. Ready to confirm.");
+        }
+    }
+
 
     private void rotateShip() {
         isHorizontal = !isHorizontal;
@@ -161,6 +197,7 @@ public class ShipPlacement {
                 clearGrid();
                 confirmButton.setVisible(false); 
                 window.setTitle("Player 2: Place Your Ships");
+                updateShipDescription(); //updates for proper text display for Player2
             } else {
                 window.dispose();
                 new CoinToss();
@@ -180,10 +217,16 @@ public class ShipPlacement {
 
     // !!!!!! have to change, save grid to be used in Board()
     private void savePlacement(int[][] grid) {
-    	if (currentPlayer == 1) {
-            playerOneShipGrid = grid;
+    	int[][] clonedGrid = new int[grid.length][];
+        
+        for (int i = 0; i < grid.length; i++) {
+            clonedGrid[i] = grid[i].clone();
+        }
+        
+        if (currentPlayer == 1) {
+            playerOneShipGrid = clonedGrid;
         } else {
-            playerTwoShipGrid = grid;
+            playerTwoShipGrid = clonedGrid;
         }
     }
 
@@ -210,6 +253,7 @@ public class ShipPlacement {
             }
 
             currentShipIndex--; // go back to the previous ship
+            updateShipDescription();
             confirmButton.setVisible(false); // hide confirm button after undo
         }
     }
@@ -230,7 +274,7 @@ public class ShipPlacement {
                 currentShipIndex++;
                 if (currentShipIndex >= shipSizes.length) {
                     confirmButton.setVisible(true); // show confirm button when all ships placed
-                }
+                }updateShipDescription(); //update the desc after each placement
             } else {
                 // creates missplacement error window
                 UIManager.put("OptionPane.messageFont", new Font("Monospaced", Font.BOLD, 13));
