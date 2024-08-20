@@ -7,7 +7,7 @@ import javax.swing.border.Border;
 
 import aopprojecttest.Main;
 
-public class GameOverView {
+public class GameOverView { 
 	
 	private JButton replayButton;
     private JButton reviewButton;
