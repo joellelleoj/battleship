@@ -1,194 +1,83 @@
 package aopprojecttest.controller;
 
-import aopprojecttest.model.Player;
+import aopprojecttest.view.GameOverView;
 import aopprojecttest.view.ShipPlacementView;
-import aopprojecttest.view.CoinTossView;
+import aopprojecttest.view.StartView;
+import aopprojecttest.model.Player;
+import aopprojecttest.model.ComputerPlayer;
 
-import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Stack;
 
-import javax.swing.JButton;
-import javax.swing.JOptionPane;
+public class GameOverController {
+    private GameOverView view;
+    private Player playerOne;
+    private Player playerTwo;
+    private boolean isOnePlayerMode;
 
-public class PlacementController {
-    private ShipPlacementView player1View;
-    private ShipPlacementView player2View;
-    private Player player1;
-    private Player player2;
-    private Player currentPlayer;
-    private ShipPlacementView currentView;
+    public GameOverController(String winnerName, Player playerOne, Player playerTwo, boolean isOnePlayerMode) {
+        this.view = new GameOverView(winnerName);
+        this.playerOne = playerOne;
+        this.playerTwo = playerTwo;
+        this.isOnePlayerMode = isOnePlayerMode;
 
-    private Stack<ShipPlacement> placementHistory;
-    private boolean isHorizontal = true;
-    private int[] shipSizes = {5, 4, 4, 3, 3, 3, 2, 2, 2, 2};
-    private int currentShipIndex = 0;
-    
-    private String[] shipDescriptions = {
-    	    "Battleship (5 spaces)",
-    	    "Cruiser (4 spaces)",
-    	    "Cruiser (4 spaces)",
-    	    "Destroyer (3 spaces)",
-    	    "Destroyer (3 spaces)",
-    	    "Destroyer (3 spaces)",
-    	    "Submarine (2 spaces)",
-    	    "Submarine (2 spaces)",
-    	    "Submarine (2 spaces)",
-    	    "Submarine (2 spaces)"
-    	};
-
-
-    public PlacementController(ShipPlacementView player1View, Player player1, Player player2) {
-        this.player1View = player1View;
-        this.player1 = player1;
-        this.player2 = player2;
-        this.currentPlayer = player1;
-        this.currentView = player1View;
-        this.placementHistory = new Stack<>();
-        initController(player1View);
-        updateShipDescription();
+        this.view.setReplayButtonAction(new ReplayButtonListener());
+        this.view.setReviewButtonAction(new ReviewButtonListener());
+        this.view.setExitButtonAction(new ExitButtonListener());
     }
 
-    private void initController(ShipPlacementView view) {
-        JButton[][] gridButtons = view.getGridButtons();
-        for (int i = 0; i < 10; i++) {
-            for (int j = 0; j < 10; j++) {
-                gridButtons[i][j].addActionListener(new ShipPlacementHandler(i, j));
-            }
-        }
-
-        view.getRotateButton().addActionListener(e -> isHorizontal = !isHorizontal);
-        view.getUndoButton().addActionListener(e -> undoPlacement());
-        view.getConfirmButton().addActionListener(e -> confirmPlacement());
-    }
-
-    private void undoPlacement() {
-        if (!placementHistory.isEmpty()) {
-            ShipPlacement lastPlacement = placementHistory.pop();
-            for (int[] coord : lastPlacement.getCoordinates()) {
-                int row = coord[0];
-                int col = coord[1];
-                currentPlayer.getGrid().getCell(row, col).setOccupied(false);
-                currentView.getGridButtons()[row][col].setBackground(Color.WHITE);
-            }
-            currentShipIndex--;
-            updateShipDescription();
-            currentView.getConfirmButton().setVisible(false);
-        }
-    }
-
-    private void confirmPlacement() {
-        currentPlayer.saveGrid();
-
-        if (currentPlayer == player1 && player2 != null) {
-            // Close the first player's window and open the second player's window
-            currentView.disposeWindow();
-            currentPlayer = player2;
-            player2View = new ShipPlacementView(player2.getName());
-            currentView = player2View;
-            currentShipIndex = 0;
-            placementHistory.clear();
-            initController(player2View);
-            updateShipDescription();
-        } else {
-            // Proceed to the next step, e.g., Coin Toss or Game Start
-            currentView.disposeWindow();
-            new CoinTossController(player1, player2, player2 == null);        }
-    }
-    
-    private void updateShipDescription() {
-        if (currentShipIndex < shipDescriptions.length) {
-            currentView.setShipName("Placing: " + shipDescriptions[currentShipIndex]);
-            } else {
-            currentView.setShipName("All ships placed. Ready to confirm.");
-            currentView.showConfirmButton();
-        }
-    }
-
-    private class ShipPlacementHandler implements ActionListener {
-        private int row, col;
-
-        public ShipPlacementHandler(int row, int col) {
-            this.row = row;
-            this.col = col;
-        }
-
+    class ReplayButtonListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            int shipSize = shipSizes[currentShipIndex];
-            if (canPlaceShip(row, col, shipSize)) {
-                placeShip(row, col, shipSize);
-                currentShipIndex++;
-                updateShipDescription();
-                if (currentShipIndex >= shipSizes.length) {
-                    currentView.showConfirmButton();
-                } 
+            // Restart the game, beginning with the ship placement phase
+            if (isOnePlayerMode) {
+                playerOne = new Player("Player 1");
+                playerTwo = new ComputerPlayer("Computer");
+
+                ShipPlacementView placementView = new ShipPlacementView(playerOne.getName());
+                new PlacementController(placementView, playerOne, null);
+
+                placementView.getConfirmButton().addActionListener(ev -> {
+                    placementView.getWindow().dispose();
+                    ((ComputerPlayer) playerTwo).placeShipsAutomatically();
+                    new CoinTossController(playerOne, playerTwo, true);
+                });
             } else {
-                JOptionPane.showMessageDialog(currentView.getWindow(),
-                        "Invalid placement. Ships must not overlap and must be within the grid.",
-                        "Placement Error", JOptionPane.ERROR_MESSAGE);
-            }
-        }
+                // Two-player mode
+                playerOne = new Player("Player 1");
+                playerTwo = new Player("Player 2");
 
-        private boolean canPlaceShip(int row, int col, int size) {
-            int startRow = Math.max(0, row - 1);
-            int endRow = Math.min(9, row + (isHorizontal ? 0 : size - 1) + 1);
-            int startCol = Math.max(0, col - 1);
-            int endCol = Math.min(9, col + (isHorizontal ? size - 1 : 0) + 1);
+                ShipPlacementView placementView1 = new ShipPlacementView(playerOne.getName());
+                new PlacementController(placementView1, playerOne, playerTwo);
 
-            for (int r = startRow; r <= endRow; r++) {
-                for (int c = startCol; c <= endCol; c++) {
-                    if (currentPlayer.getGrid().getCell(r, c).isOccupied()) {
-                        return false;
-                    }
-                }
+                placementView1.getConfirmButton().addActionListener(ev -> {
+                    placementView1.getWindow().dispose();
+                    ShipPlacementView placementView2 = new ShipPlacementView(playerTwo.getName());
+                    new PlacementController(placementView2, playerTwo, null);
+                    placementView2.getConfirmButton().addActionListener(ev2 -> {
+                        placementView2.getWindow().dispose();
+                        new CoinTossController(playerOne, playerTwo, false);
+                    });
+                });
             }
-
-            if (isHorizontal) {
-                if (col + size > 10) return false;
-                for (int i = 0; i < size; i++) {
-                    if (currentPlayer.getGrid().getCell(row, col + i).isOccupied()) {
-                        return false;
-                    }
-                }
-            } else {
-                if (row + size > 10) return false;
-                for (int i = 0; i < size; i++) {
-                    if (currentPlayer.getGrid().getCell(row + i, col).isOccupied()) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-
-        private void placeShip(int row, int col, int size) {
-            int[][] coordinates = new int[size][2];
-            for (int i = 0; i < size; i++) {
-                if (isHorizontal) {
-                    currentPlayer.getGrid().getCell(row, col + i).setOccupied(true);
-                    currentView.getGridButtons()[row][col + i].setBackground(new Color(255, 51, 153));
-                    coordinates[i] = new int[]{row, col + i};
-                } else {
-                    currentPlayer.getGrid().getCell(row + i, col).setOccupied(true);
-                    currentView.getGridButtons()[row + i][col].setBackground(new Color(255, 51, 153));
-                    coordinates[i] = new int[]{row + i, col};
-                }
-            }
-            placementHistory.push(new ShipPlacement(coordinates));
+            view.disposeWindow();
         }
     }
 
-    private static class ShipPlacement {
-        private final int[][] coordinates;
-
-        public ShipPlacement(int[][] coordinates) {
-            this.coordinates = coordinates;
+    class ReviewButtonListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // Implement the logic to review the game moves
+            // This could involve showing the sequence of hits/misses on a grid or something similar
         }
+    }
 
-        public int[][] getCoordinates() {
-            return coordinates;
+    class ExitButtonListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            view.disposeWindow();
+            StartView startView = new StartView();
+            new StartController(startView);
         }
     }
 }
