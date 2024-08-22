@@ -41,7 +41,7 @@ public class RulesView {
 	                + "- Ships must be placed horizontally or vertically, not diagonally.\n\n"
 	                + "- Ships cannot overlap or be adjacent to each other.\n\n"
 	                + "- Players take turns guessing the location of their opponent's ships by selecting grid coordinates.\n\n"
-	                + "- A hit is marked with red, and a miss with water.\n\n"
+	                + "- A hit is marked with red, and a miss with blue.\n\n"
 	                + "- The game ends when one player sinks all of their opponent's ships.\n\n"
 	                + "- The player to sink all of their opponent's ships first wins the game.\n\n"
 					+"- Debug button toggles the debug mode(press once for debug on, twice for debug off).\n\n"
