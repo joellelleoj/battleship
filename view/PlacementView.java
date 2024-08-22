@@ -95,6 +95,18 @@ public class PlacementView {
     }
 
     /**
+     * \brief Gibt das Platzierungsfenster zurück
+     *
+     * Gibt das Hauptfenster der Platzierungsfensteransicht zurück.
+     *
+     * @return Das Hauptfenster der Platzierungsfensteransicht
+     * @see GameController 
+     */
+	public JFrame getWindow() {
+             return window;
+    }
+	
+    /**
      * \brief Schließt das Platzierungsfenster
      *
      * Schließt das Fenster der Platzierungsansicht.
@@ -104,4 +116,5 @@ public class PlacementView {
     public void disposeWindow() {
         window.dispose();
     }
+
 }
