@@ -17,17 +17,6 @@ public class Cell {
 	private Ship ship;
 	
 	/**
-     * \brief Standardkonstruktor der Cell-Klasse
-     *
-     * Erstellt eine leere Zelle ohne Position (Row und Col) und ohne zugehöriges Schiff.
-     */
-	public Cell() {
-		this.isOccupied = false;
-		this.isHit = false;
-		this.ship = null;
-	}
-	
-	/**
      * \brief Konstruktor der Cell-Klasse mit Position
      *
      * Erstellt eine Zelle mit einer bestimmten Position (Row und Col), ohne zugehöriges Schiff.
@@ -158,7 +147,7 @@ public class Cell {
      * @return Eine neue Zelle, die eine Kopie dieser Zelle darstellt
      */
 	public Cell cloneCell() {
-        Cell clonedCell = new Cell();
+        Cell clonedCell = new Cell(this.row, this.col);
         clonedCell.isOccupied = this.isOccupied;
         clonedCell.isHit = this.isHit;
         return clonedCell;
