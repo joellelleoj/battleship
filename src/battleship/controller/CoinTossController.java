@@ -8,9 +8,8 @@ import battleship.view.CoinTossView;
 /**
  * \brief Steuerung für den Münzwurf
  *
- * Diese Klasse verwaltet die Logik für den Münzwurf, um zu bestimmen, welcher Spieler das Spiel beginnt.
+ * Verwaltet die Logik für den Münzwurf, um zu bestimmen, welcher Spieler das Spiel beginnt.
  * Sie zeigt das Ergebnis des Münzwurfs an und startet das Spiel, entweder im Debug-Modus oder im normalen Modus.
- *
  * @see CoinTossView Die Ansichtsklasse, die das Fenster für den Münzwurf erstellt.
  */
 public class CoinTossController {
@@ -22,8 +21,8 @@ public class CoinTossController {
     /**
      * \brief Konstruktor der CoinTossController Klasse
      *
-     * Initialisiert die Steuerung für den Münzwurf und setzt die Spieler und die Ansicht.
-     *
+     * Initialisiert die Steuerung für den Münzwurf und setzt die Spieler, die Ansicht
+     * und den aktuellen Status des Debug-Modus.
      * @param player1 Der erste Spieler
      * @param player2 Der zweite Spieler
      */
@@ -35,10 +34,11 @@ public class CoinTossController {
     	coinTossView.setTossButtonAction(new TossCoinAction());
     }
     
+    
     /**
      * \brief Innere Klasse zur Handhabung der Münzwurfaktion
      *
-     * Diese Klasse wird aufgerufen, wenn der Benutzer auf die Schaltfläche zum Münzwurf klickt.
+     * Wird aufgerufen, wenn der Benutzer auf die Schaltfläche zum Münzwurf klickt.
      * Sie bestimmt zufällig, welcher Spieler das Spiel beginnt.
      */
     private class TossCoinAction implements ActionListener {
@@ -54,7 +54,7 @@ public class CoinTossController {
     /**
      * \brief Innere Klasse zur Handhabung des Spielstarts nach dem Münzwurf
      *
-     * Diese Klasse wird aufgerufen, wenn der Benutzer nach dem Münzwurf auf die Schaltfläche zum Starten des Spiels klickt.
+     * Wird aufgerufen, wenn der Benutzer nach dem Münzwurf auf die Schaltfläche zum Starten des Spiels klickt.
      */
     public class StartGameAction implements ActionListener {
         private boolean playerOneStarts;
@@ -68,6 +68,11 @@ public class CoinTossController {
             this.playerOneStarts = playerOneStarts;
         }
 
+        /**
+         * \brief Startet das Spiel basierend auf dem Debug-Modus
+         *
+         * Initialisiert den entsprechenden Controller (Debug oder normal), um das Spiel zu starten.
+         */
         public void actionPerformed(ActionEvent e) {
         	if (isDebugOn) {
         		new DebugMode(player1, player2, playerOneStarts);
