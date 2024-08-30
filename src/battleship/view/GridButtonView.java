@@ -3,31 +3,63 @@ package battleship.view;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * \brief Darstellung einer Schaltfläche des Spielbretts
+ * 
+ * Die Klasse repräsentiert eine Schaltfläche auf dem Spielfeld,
+ * die verschidene Zustände annehmen kann.
+ */
 public class GridButtonView {
-    private JButton button;
+    private final JButton button;    
 
+    
+    /**
+     * \brief Konstruktor der GridButtonView-Klasse
+     * 
+     * Initialisiert die Schaltfläche mit Standard-Eigenschaften.
+     */
     public GridButtonView() {
         button = new JButton();
         button.setBackground(Color.WHITE);
 		button.setPreferredSize(new Dimension(35, 35));
 		button.setBorder(BorderFactory.createLineBorder(new Color(255,51,153), 1));
     }
-
+    
+    /**
+     * \brief Möglichen Zustände einer Schaltfläche
+     */
+    public enum ButtonState { HIT, MISS, SHIP, MARKED, WATER, DEFAULT }
+    
+    
+    /**
+     * \brief Gibt die Schaltfläche zurück
+     * 
+     * @return die JButton-Instanz
+     */
     public JButton getButton() {
         return button;
     }
 
-
-    public void setButtonState(ButtonState state, ImageIcon icon) {
+    
+    /**
+     * \brief Setzt den Zustand der Schaltfläche
+     *
+     * Basierend auf dem übergebenen Zustand und Symbol, wird das Aussehen der Schaltfläche angepasst.
+     * 
+     * @param state Der Zustand der Schaltfläche
+     * @param width Die Breite des Icons.
+     * @param height Die Höhe des Icons
+     */
+    public void setButtonState(ButtonState state, int width, int height) {
+    	button.setIcon(null);
         switch (state) {
             case HIT:
-                button.setIcon(icon);
-                button.setBackground(Color.WHITE);
-                button.setEnabled(true);
+                button.setIcon(GuiManager.createImageIcon(width, height));
+                button.setEnabled(false);
                 break;
             case MISS:
                 button.setBackground(new Color(24, 168, 216));
-                button.setEnabled(true);
+                button.setEnabled(false);
                 break;
             case SHIP:
                 button.setBackground(new Color(255, 153, 204));
@@ -44,10 +76,4 @@ public class GridButtonView {
         }
     }
 
-    public void disableButton() {
-        button.setEnabled(false);
-    }
-    public enum ButtonState {
-        HIT, MISS, SHIP, MARKED, WATER, DEFAULT
-    }
 }
