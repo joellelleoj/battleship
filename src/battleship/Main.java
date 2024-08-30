@@ -6,7 +6,7 @@ import battleship.view.StartView;
 /**
  * \brief Hauptklasse des Spiels
  *
- * Diese Klasse dient als Einstiegspunkt für das Spiel. 
+ * Die Klasse dient als Einstiegspunkt für das Spiel. 
  * Sie initialisiert das Startfenster und die zugehörige Steuerung.
  */
 public class Main {
