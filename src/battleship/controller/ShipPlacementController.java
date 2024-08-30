@@ -17,7 +17,6 @@ import battleship.view.ShipPlacementView;
  * Steuert die Logik für die Platzierung von Schiffen auf dem Spielfeld.
  * Sie verwaltet die Platzierung der Schiffe durch die Spieler, die Drehung der Schiffe, das Rückgängigmachen der letzten Platzierung
  * und das Bestätigen der Platzierung, bevor das Spiel beginnt.
- *
  * @see ShipPlacementView Die Ansicht, die die Benutzeroberfläche für die Schiffsplatzierung darstellt.
  * @see Player Die Modellklasse, die die Spieler des Spiels repräsentiert.
  */
@@ -25,13 +24,11 @@ public class ShipPlacementController {
 	private Player player1;
 	private Player player2;
 	private Player currentPlayer;
-
 	private ShipPlacementView view;
 	
     private int[] shipSizes = {5, 4, 4, 3, 3, 3, 2, 2, 2, 2};
     private int currentShipIndex = 0;
     private boolean isHorizontal = true;
-    
     private String[] shipDescriptions = {
     	    "Battleship (5 spaces)",
     	    "Cruiser (4 spaces)",
@@ -49,7 +46,6 @@ public class ShipPlacementController {
      * \brief Konstruktor der ShipPlacementController-Klasse
      *
      * Initialisiert den Controller und setzt den ersten Spieler und die erste Ansicht.
-     *
      * @param player1View Die Ansicht für die Platzierung der Schiffe des ersten Spielers
      * @param player1 Der erste Spieler
      * @param player2 Der zweite Spieler
@@ -68,34 +64,43 @@ public class ShipPlacementController {
      *
      * Setzt die ActionListener für die Gitter-Schaltflächen und die Steuerungsschaltflächen 
      * (Drehen, Rückgängig, Bestätigen).
-     *
      * @param view Die Ansicht, die initialisiert werden soll
      */
     private void initController() {
     	GridButtonView[][] gridButtons = view.getGridButtons();
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                gridButtons[i][j].getButton().addActionListener(createPlacementActionListener(i, j));            }
+                gridButtons[i][j].getButton().addActionListener(createPlacementActionListener(i, j));           
+                }
         }
-        
         view.getButton("rotateButton").addActionListener(e -> rotate());
         view.getButton("undoButton").addActionListener(e -> undoPlacement());
         view.getButton("confirmButton").addActionListener(e -> confirmPlacement());
     }
     
     /**
+     * \brief Aktualisiert die Beschreibung des aktuell zu platzierenden Schiffs
+     */
+    private void updateShipDescription() {
+        if (currentShipIndex < shipDescriptions.length) {
+        	view.setShipName("Placing: " + shipDescriptions[currentShipIndex]);
+            } else {
+            	view.setShipName("All ships placed. Ready to confirm.");
+            	view.showConfirmButton();
+        }
+    }
+    
+    
+    /**
      * \brief Wechselt die Ausrichtung des Schiffs
-     *
-     * Ändert die Ausrichtung des Schiffs zwischen horizontal und vertikal.
      */
     private void rotate() {
     	isHorizontal = !isHorizontal;
     }
     
+    
     /**
      * \brief Macht die letzte Schiffsplatzierung rückgängig
-     *
-     * Entfernt das zuletzt platzierte Schiff vom Spielfeld und stellt die vorherige Situation wieder her.
      */
     private void undoPlacement() {
     	currentPlayer.removeLastPlacedShip();
@@ -113,37 +118,28 @@ public class ShipPlacementController {
      */
     private void confirmPlacement() {
         if (currentPlayer == player1) {
-            view.disposeWindow();
+            view.getWindow().dispose();
             currentPlayer = player2;
             view = new ShipPlacementView(player2.getName());
             currentShipIndex = 0;
             initController();
             updateShipDescription();
         } else {
-        	view.disposeWindow();
+            view.getWindow().dispose();
             new CoinTossController(player1, player2);        
         }
     }
     
-    /**
-     * \brief Aktualisiert die Beschreibung des aktuell zu platzierenden Schiffs
-     *
-     * Setzt den Text, der anzeigt, welches Schiff als nächstes platziert wird. Wenn alle Schiffe platziert wurden, wird der Bestätigungsbutton angezeigt.
-     */
-    private void updateShipDescription() {
-        if (currentShipIndex < shipDescriptions.length) {
-        	view.setShipName("Placing: " + shipDescriptions[currentShipIndex]);
-            } else {
-            	view.setShipName("All ships placed. Ready to confirm.");
-            	view.showConfirmButton();
-        }
-    }
     
     /**
-     * \brief Innere Klasse zur Handhabung der Schiffsplatzierungen
+     * \brief Erstellt einen ActionListener für die Schiffsplatzierung
      *
-     * Diese Klasse handhabt die Ereignisse, die auftreten, 
+     * Diese Methode handhabt die Ereignisse, die auftreten, 
      * wenn der Benutzer eine Zelle auswählt, um ein Schiff zu platzieren.
+     *
+     * @param row Die Zeile, in der das Schiff platziert werden soll
+     * @param col Die Spalte, in der das Schiff platziert werden soll
+     * @return Ein ActionListener, der die Schiffsplatzierung handhabt
      */
     private ActionListener createPlacementActionListener(int row, int col) {
         return e -> {
@@ -174,20 +170,22 @@ public class ShipPlacementController {
         };
     }
 
+    /**
+     * \brief Aktualisiert die Schaltflächen im Gitter basierend auf dem aktuellen Zustand des Spielfelds
+     *
+     * Durchläuft das Spielfeld des Spielers und setzt den Zustand der Schaltflächen entsprechend.
+     */
     private void updateGrid() {
         Grid grid = currentPlayer.getGrid();
         GridButtonView[][] gridButtons = view.getGridButtons();
         for (int row = 0; row < 10; row++) {
             for (int col = 0; col < 10; col++) {
-            	
                 if (grid.getCell(row, col).hasShip()) {
-                    gridButtons[row][col].setButtonState(GridButtonView.ButtonState.SHIP, null);
+                    gridButtons[row][col].setButtonState(GridButtonView.ButtonState.SHIP, 30, 30);
                     } else {
-                        gridButtons[row][col].setButtonState(GridButtonView.ButtonState.DEFAULT, null);
-                        }
+                      gridButtons[row][col].setButtonState(GridButtonView.ButtonState.DEFAULT, 30, 30);
+                }
             }
         }
     }
-
-  
-}
+} 
