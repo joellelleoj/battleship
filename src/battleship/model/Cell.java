@@ -56,13 +56,40 @@ public class Cell {
      * Markiert die Zelle als getroffen und, wenn ein Schiff vorhanden ist, 
      * erhöht die Trefferanzahl des Schiffs.
      */
-	public void hit() {
-		if (!isHit) { 
-            isHit = true;
-            if (hasShip()) {
-                ship.hit();
-            }
-        }
+	public boolean hasShip() {
+		return ship != null;
+	}
+
+	  /**
+     * \brief Entfernt das Schiff aus der Zelle
+     *
+     * Setzt das Schiff in der Zelle auf null und markiert die Zelle als unbesetzt.
+     */
+	public void removeShip() {
+		return ;
+	}
+	
+	   /**
+     * \brief Klont die Zelle
+     *
+     * Erstellt eine Kopie dieser Zelle.
+     *
+     * @return Eine neue Zelle, die eine Kopie dieser Zelle darstellt
+     */
+	public Cell cloneCell() {
+        Cell clonedCell = new Cell(this.row, this.col);
+        clonedCell.isOccupied = this.isOccupied;
+        clonedCell.isHit = this.isHit;
+        return clonedCell;
+    }
+	
+	 /**
+     * \brief Überprüft, ob die Zelle markiert ist
+     *
+     * @return True, wenn die Zelle markiert ist, sonst False
+     */
+	public boolean isMarked() {
+        return isMarked;
     }
 	 public void removeShip() {
 	        this.ship = null;
