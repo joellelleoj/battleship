@@ -11,14 +11,10 @@ import battleship.controller.StartController;
  * Erzeugt die grafische Benutzeroberfläche für das Platzieren der Schiffe.
  * Es stellt ein 10x10 Gitter sowie Schaltflächen für das Drehen, Rückgängigmachen
  * und Bestätigen der Schiffplatzierung bereit.
- * 
- * @see ShipPlacementController Klasse zur Steuerung der Schiffsplatzierung.
- * @see StartView Die Startansicht, zu der zurückgekehrt wird, wenn das Fenster geschlossen wird.
- * @see StartController Die Steuerungsklasse für die Startansicht.
  */
 public class ShipPlacementView implements ViewIF {
 	private JFrame window;
-	private GridButtonView[][] gridButtons;
+    private GridButtonView[][] gridButtons = new GridButtonView[10][10];
     private JButton rotateButton;
     private JButton undoButton;
     private JButton confirmButton;
@@ -29,7 +25,6 @@ public class ShipPlacementView implements ViewIF {
      * \brief Konstruktor der ShipPlacementView-Klasse
      * 
      * Initialisiert das Fenster und die GUI-Komponenten für die Schiffsplatzierung. 
-     * Das Fenster enthält ein 10x10-Gitter und Steuerungselemente für die Platzierung.
      * @param name Der Name des Spielers, der seine Schiffe platziert.
      */
     public ShipPlacementView(String name) {
@@ -96,14 +91,8 @@ public class ShipPlacementView implements ViewIF {
         }
     }
     
-    /**
-     * \brief Zugriff auf das Gitter
-     * 
-     * @return Das Gitter der Schaltflächen für die Schiffsplatzierung.
-     */
-    public GridButtonView[][] getGridButtons() {
-    	return gridButtons;
-    }
+    // Getter
+    public GridButtonView[][] getGridButtons() { return gridButtons; }
     
     /**
      * \brief Zeigt den Confirm-Button an
