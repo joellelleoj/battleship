@@ -42,7 +42,7 @@ public class GuiManager {
      * @param cols Die Anzahl der Spalten des Gitters.
      * @return Das erstellte Panel mit dem Schaltflächengitter.
      */
-    public static JPanel createGridPanel(JButton[][] buttons, int rows, int cols) {
+    public static JPanel createGridPanel(GridButtonView[][] buttons, int rows, int cols) {
         JPanel gridPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gridPanel.setBackground(new Color(255, 204, 229));		
@@ -66,13 +66,10 @@ public class GuiManager {
         
 		for (int i = 0; i < rows; i++) {
 			for (int j = 0; j < cols; j++) {
-				buttons[i][j] = new JButton();
-				buttons[i][j].setBackground(Color.WHITE);
-				buttons[i][j].setPreferredSize(new Dimension(40, 40));
-				buttons[i][j].setBorder(BorderFactory.createLineBorder(new Color(255,51,153), 1));
+                buttons[i][j] = new GridButtonView(); 
                 gbc.gridx = j + 1;
                 gbc.gridy = i + 1;
-                gridPanel.add(buttons[i][j], gbc);
+                gridPanel.add(buttons[i][j].getButton(), gbc);
 			}
 		}
 		return gridPanel;

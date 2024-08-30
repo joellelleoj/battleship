@@ -14,13 +14,13 @@ import battleship.controller.StartController;
  * 
  * @see ShipPlacementController Klasse zur Steuerung der Schiffplatzierung
  */
-public class ShipPlacementView {
+public class ShipPlacementView implements ViewIF {
 	private JFrame window;
-	private JButton[][] gridButtons = new JButton[10][10];
+	private GridButtonView[][] gridButtons = new GridButtonView[10][10];
     private JButton rotateButton;
     private JButton undoButton;
     private JButton confirmButton;
-    private JLabel shipDescriptionLabel;
+    private JLabel shipNameLabel;
     
     /**
      * \brief Konstruktor der ShipPlacementView Klasse
@@ -52,16 +52,13 @@ public class ShipPlacementView {
             }
         });
 
-    	JPanel descriptionPanel = new JPanel();
-        descriptionPanel.setBackground(new Color(255, 204, 229));
-        shipDescriptionLabel = new JLabel();
-        shipDescriptionLabel.setFont(new Font("Monospaced", Font.BOLD, 18));
-        shipDescriptionLabel.setForeground(new Color(255, 51, 153));
-        descriptionPanel.add(shipDescriptionLabel);
-        window.add(descriptionPanel, BorderLayout.NORTH);
+    	shipNameLabel = new JLabel("", SwingConstants.CENTER);
+        shipNameLabel.setFont(new Font("Monospaced", Font.BOLD, 18));
+        shipNameLabel.setForeground(new Color(255, 102, 178));
+        window.add(shipNameLabel, BorderLayout.NORTH);
         
         JPanel gridPanel = GuiManager.createGridPanel(gridButtons, 10, 10);
-                
+        
          rotateButton = GuiManager.createButton("Rotate", 16);
          undoButton = GuiManager.createButton("Undo", 16);
 
@@ -89,42 +86,24 @@ public class ShipPlacementView {
      * @return Das 10x10 Gitter der Schaltflächen
      * @see ShipPlacementController Klasse
      */
-    public JButton[][] getGridButtons() {
+    public GridButtonView[][] getGridButtons() {
     	return gridButtons;
     }
     
-    /**
-     * \brief Zugriff auf den Rotate-Button
-     * 
-     * Gibt den Rotate-Button zurück, um Schiffe zu drehen.
-     * @return Der Button zum Drehen der Schiffe
-     * @see ShipPlacementController Klasse
-     */
-    public JButton getRotateButton() {
-    	return rotateButton;
+    public JButton getButton(String text) {
+        switch (text) {
+            case "rotateButton":
+                return rotateButton;
+            case "undoButton":
+                return undoButton;
+            case "confirmButton":
+                return confirmButton;
+            default:
+                return null; 
+        }
     }
     
-    /**
-     * \brief Zugrif auf den Undo-Button
-     * 
-     * Gibt den Undo-Button zurück, um die Schiffsplatzierung rückgängig zu machen.
-     * @return Der Button um Schiffplatzierungen rückgängig zu machen
-     * @see ShipPlacementController Klasse
-     */
-    public JButton getUndoButton() {
-    	return undoButton;
-    }
 
-    /**
-     * \brief Zugriff auf den Confirm-Button
-     * 
-     * Gibt den Confirm-Button zurück, um die Platzierung der Schiffe zu bestätigen
-     * @return Der Button um die Platzierung der Schiffe zu bestätigen.
-     * @see ShipPlacementController Klasse
-     */
-    public JButton getConfirmButton() {
-    	return confirmButton;
-    }
     
     /**
      * \brief Zeigt den Confirm-Button an
@@ -136,35 +115,24 @@ public class ShipPlacementView {
     	confirmButton.setVisible(true);
     }
     
-    /**
-     * \brief Setzt den Namen des zu platzierenden Schiffes
-     * 
-     * Setzt den Text im Label, das den Namen des aktuell zu platzierenden Schiffes anzeigt.
-     * @param shipName Der Name des Schiffes
-     * @see ShipPlacementController Klasse
-     */
+   
     public void setShipName(String shipName) {
- 	    shipDescriptionLabel.setText(shipName);
+    	shipNameLabel.setText(shipName);
     }
     
-    /**
-     * \brief Zugriff auf das Fenster zur Schiffplatzierung
-     * 
-     * Gibt das Hauptfenster der Schiffsplatzierung zurück.
-     * @return Das Fenster zur Schiffplatzierung
-     * @see ShipPlacementController Klasse
-     */
-    public JFrame getWindow() {
-        return window;
-    }
     
-    /**
-     * \brief Schließt das Fenster
-     * 
-     * Schließt das Fenster zur Schiffsplatzierung, wenn die Platzierung abgeschlossen ist.
-     * @see ShipPlacementController Klasse
-     */
-    public void disposeWindow() {
-    	window.dispose();
-    }
+    
+    
+
+
+	public void disposeWindow() {
+		window.dispose();		
+	}
+
+
+	public JFrame getWindow() {
+		return window;
+	}
+
+
 }

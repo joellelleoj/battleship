@@ -2,7 +2,7 @@ package battleship.view;
 
 import java.awt.*;
 import javax.swing.*;
-import battleship.model.Player;
+
 
 /**
  * \brief Darstellung des Fensters zur Ansicht der Schiffsplatzierung
@@ -16,7 +16,7 @@ import battleship.model.Player;
  */
 public class SeePlacementView {
 	private JFrame window;
-    private JButton[][] gridButtons = new JButton[10][10];
+    private GridButtonView[][] gridButtons = new GridButtonView[10][10];
 
     /**
      * \brief Konstruktor der SeePlacementView-Klasse
@@ -26,45 +26,23 @@ public class SeePlacementView {
      *
      * @param player Der Spieler, dessen Spielfeld angezeigt wird
      */
-    public SeePlacementView(Player player) {
-        window = new JFrame(player.getName() + "'s Placement");
+    public SeePlacementView(GameBoardView gameBoardView, String name) {
+        window = new JFrame(name + "'s Placement");
         window.setSize(420, 420);
         window.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         window.setResizable(false);
         window.getContentPane().setBackground(new Color(255, 204, 229));
         
-        int x = GameBoardView.getWindow().getX();
-        int y = GameBoardView.getWindow().getY();
+        int x = gameBoardView.getWindow().getX();
+        int y = gameBoardView.getWindow().getY();
         window.setLocation(x - window.getWidth() - 10, y + 50);
 
         JPanel gridPanel = GuiManager.createGridPanel(gridButtons, 10, 10);
 
-        ImageIcon resizedIcon = GuiManager.createImageIcon(30, 30);
-
-        for (int i = 0; i < 10; i++) {
-            for (int j = 0; j < 10; j++) {
-                gridButtons[i][j].setPreferredSize(new Dimension(30, 30));
-                gridButtons[i][j].setBorder(BorderFactory.createLineBorder(new Color(255,51,153), 1));
-
-                if (player.getGrid().getCell(i, j).isHit()) {
-                    if (player.getGrid().getCell(i, j).hasShip()) {
-                        gridButtons[i][j].setIcon(resizedIcon); 
-                        gridButtons[i][j].setBackground(new Color(255,153,204)); 
-
-                    } else {
-                        gridButtons[i][j].setBackground(new Color(24,168, 216)); 
-                    }
-                } else if (player.getGrid().getCell(i, j).isOccupied()) {
-                    gridButtons[i][j].setBackground(new Color(255,153,204));
-                } else {
-                    gridButtons[i][j].setBackground(Color.WHITE);
-                }
-            }
-        }
-
         window.add(gridPanel, BorderLayout.CENTER);
         window.setVisible(true);
     }
+    
 
     /**
      * \brief Gibt das Platzierungsfenster zurück
@@ -87,6 +65,10 @@ public class SeePlacementView {
      */
     public void disposeWindow() {
         window.dispose();
+    }
+    
+    public GridButtonView[][] getGridButtons() {
+        return gridButtons;
     }
 
 }

@@ -1,9 +1,9 @@
 package battleship.controller;
 
-import java.awt.*;
 import javax.swing.*;
 import battleship.model.*;
 import battleship.view.DebugModeView;
+import battleship.view.GridButtonView;
 import battleship.view.GuiManager;
 import battleship.model.Player;
 
@@ -18,10 +18,10 @@ import battleship.model.Player;
  */
 public class DebugMode extends GameBoardController{
 	private DebugModeView debugModeView;
-	JButton[][] player1Buttons;
-    JButton[][] player2Buttons;
+	GridButtonView[][] player1Buttons;
+	GridButtonView[][] player2Buttons;
 	private boolean player1Turn;
-    ImageIcon resizedIcon = GuiManager.createImageIcon(40, 40);
+    ImageIcon icon = GuiManager.createImageIcon(40, 40);
 
 
 	/**
@@ -41,7 +41,7 @@ public class DebugMode extends GameBoardController{
 		this.player1Buttons = boardView.getPlayerOneButtons();
 		this.player2Buttons = boardView.getPlayerTwoButtons();
 			
-		debugModeView = new DebugModeView();
+		debugModeView = new DebugModeView(boardView);
 		initDebugModeController();
 	}
 	
@@ -51,22 +51,18 @@ public class DebugMode extends GameBoardController{
      * Weist den Schaltflächen des Debug-Modus die entsprechenden Aktionen zu.
      */
 	public void initDebugModeController() {
-        debugModeView.getswitchTurnButton().addActionListener(e -> switchTurn());
+        debugModeView.getButton("switchTurnButton").addActionListener(e -> switchTurn());
 		
-        debugModeView.getautoWinButton().addActionListener(e -> {
-            if (player1Turn) {
-                autoWin(player1);
-            } else {
-                autoWin(player2);
-            }
+        debugModeView.getButton("autoWinButton").addActionListener(e -> {
+        	autoWin(player1Turn ? player1 : player2);
         });
 		
-        debugModeView.getApplyFogButton().addActionListener(e -> {
+        debugModeView.getButton("applyFogButton").addActionListener(e -> {
             applyFog(player1, player2Buttons);
             applyFog(player2, player1Buttons);
         });
 		
-        debugModeView.getRemoveFogButton().addActionListener(e -> {
+        debugModeView.getButton("removeFogButton").addActionListener(e -> {
             removeFog(player1, player2Buttons);
             removeFog(player2, player1Buttons);
         });
@@ -93,25 +89,28 @@ public class DebugMode extends GameBoardController{
      * @param player Der Spieler, dessen Gitter aktualisiert wird
      * @param buttons Das Gitter der Schaltflächen, das aktualisiert wird
      */
-	 private void applyFog(Player player, JButton[][] buttons) {
+	 private void applyFog(Player player, GridButtonView[][] buttons) {
 	        for (int row = 0; row < 10; row++) {
 	            for (int col = 0; col < 10; col++) {
 	                Cell cell = player.getGrid().getCell(row, col);
-	                JButton button = buttons[row][col];
+	                GridButtonView button = buttons[row][col];
 
 	                if (!cell.isHit()) {
-	                    if (cell.isMarked()) {
-	                        button.setBackground(new Color(0, 255, 128)); 
-	                    } else {
-	                        button.setBackground(Color.WHITE); 
-	                        button.setIcon(null);
-	                    }
+	                	if (cell.isMarked()) {
+	                		button.setButtonState(GridButtonView.ButtonState.MARKED, null);
+	                        cell.setMarked(true); 
+
+	                	} else {
+	                		button.setButtonState(GridButtonView.ButtonState.DEFAULT, null);
+	                        cell.setMarked(false);
+	                	}
+	       
 	                } else {
-	                    if (cell.isOccupied()) {
-	                        button.setIcon(resizedIcon); 
+	                    if (cell.hasShip()) {
+	                    	button.setButtonState(GridButtonView.ButtonState.HIT, icon); 
 	                    } else {
-	                        button.setBackground(new Color(24, 168, 216)); 
-	                    }
+	                    	button.setButtonState(GridButtonView.ButtonState.MISS, null);
+	                    	}
 	                }
 	            }
 	        }
@@ -125,26 +124,25 @@ public class DebugMode extends GameBoardController{
 	  * @param player Der Spieler, dessen Gitter aktualisiert wird
 	  * @param buttons Das Gitter der Schaltflächen, das aktualisiert wird
 	  */
-	 private void removeFog(Player player, JButton[][] buttons) {
+	 private void removeFog(Player player, GridButtonView[][] buttons) {
 
 	        for (int row = 0; row < 10; row++) {
 	            for (int col = 0; col < 10; col++) {
 	                Cell cell = player.getGrid().getCell(row, col);
-	                JButton button = buttons[row][col];
+	                GridButtonView button = buttons[row][col];
 
 	                if (cell.isHit()) {
-	                    if (cell.isOccupied()) {
-	                        button.setIcon(resizedIcon); 
-	                      //  button.setBackground(new Color(255, 153, 204)); 
-	                    } else {
-	                        button.setBackground(new Color(24, 168, 216)); 
+	                    if (cell.hasShip()) {
+	                    	button.setButtonState(GridButtonView.ButtonState.HIT, icon);
+	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, null);
+	                    	} else {
+	                    	button.setButtonState(GridButtonView.ButtonState.MISS, null); 
 	                    }
 	                } else {
-	                    if (cell.isOccupied()) {
-	                        button.setBackground(new Color(255, 153, 204)); 
-	                        button.setIcon(null); 
+	                    if (cell.hasShip()) {
+	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, null); 
 	                    } else {
-	                        button.setBackground(new Color(204, 255, 255)); 
+	                        button.setButtonState(GridButtonView.ButtonState.WATER, null); 
 	                    }
 	                }
 	            }

@@ -30,19 +30,18 @@ public class StartController {
 	public StartController(StartView startView) {
 		this.startView = startView;
 		setDebugMode(false);
-		initController();
-	}
+        initialize();	}
 		
 	/**
 	 * \brief Initialisiert die Steuerung
 	 * 
 	 * Verbindet die Schaltflächen mit den entsprechenden Aktionen.
 	 */
-	private void initController() {
-		startView.getPlayButton().addActionListener(e -> startGame());
-		startView.getDebugButton().addActionListener(e -> DebugMode());
-		startView.getRulesButton().addActionListener(e -> showRules());
-		startView.getExitButton().addActionListener(e -> System.exit(0));
+	public void initialize() {
+		startView.getButton("playButton").addActionListener(e -> startGame());
+		startView.getButton("debugButton").addActionListener(e -> DebugMode());
+		startView.getButton("rulesButton").addActionListener(e -> showRules());
+		startView.getButton("exitButton").addActionListener(e -> System.exit(0));
 	}
 		
 	/**
@@ -53,8 +52,9 @@ public class StartController {
 	private void startGame() {
 		Player player1 = new Player("Player 1");
         Player player2 = new Player("Player 2");
+        
         new ShipPlacementController(new ShipPlacementView(player1.getName()), player1, player2);
-		startView.getWindow().dispose();
+		startView.disposeWindow();
 	}
 		
 	/**

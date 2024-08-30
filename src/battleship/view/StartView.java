@@ -15,7 +15,7 @@ import battleship.Main;
  * @see Main Hauptklasse des Spiels
  * @see StartController Klasse zur Steuerung des Startfensters
  */
-public class StartView {
+public class StartView implements ViewIF {
 	private JFrame window;
 	private JButton playButton;
 	private JButton debugButton;
@@ -96,27 +96,27 @@ public class StartView {
 		return button;
 	}
 	
-	/**
-	 * \brief Zugriff auf den Play-Button
-	 * 
-	 * Gibt den Play-Button zurück, um auf Benutzeraktionen reagieren zu können.
-	 * @see StartController Klasse
-	 * @return Der Button zum Starten des Spiels
-	 */
-	public JButton getPlayButton() {
-		return playButton;
-	}
-	
-	/**
-	 * \brief Zugriff auf den Debug-Button
-	 * 
-	 * Gibt den Debug-Button zurück, um auf Benutzeraktionen reagieren zu können.
-	 * @see StartController Klasse
-	 * @return Der Button zum Umschalten des Debug-Modus
-	 */
-	public JButton getDebugButton() {
-		return debugButton;
-	}
+
+
+    public void disposeWindow() {
+        window.dispose();
+    }
+    
+    @Override
+	public JButton getButton(String text) {
+        switch (text) {
+            case "playButton":
+                return playButton;
+            case "debugButton":
+                return debugButton;
+            case "rulesButton":
+                return rulesButton;
+            case "exitButton":
+                return exitButton;
+            default:
+                return null; 
+        }
+    }
 	
 	/**
 	 * \brief Setzt den Text des Debug-Buttons
@@ -129,38 +129,6 @@ public class StartView {
         debugButton.setText(text);
     }
 	
-	/**
-     * \brief Zugriff auf den Rules-Button
-     * 
-     * Gibt den Rules-Button zurück, um auf Benutzeraktionen reagieren zu können.
-     * @see StartController Klasse
-     * @return Der Button zum Anzeigen der Spielregeln
-     */
-	public JButton getRulesButton() {
-		return rulesButton;
-	}
-	
-	/**
-     * \brief Zugriff auf den Exit-Button
-     *
-     * Gibt den Exit-Button zurück, um auf Benutzeraktionen reagieren zu können.
-     * @see StartController Klasse
-     * @return Der Button zum Beenden des Spiels
-     */
-	public JButton getExitButton() {
-		return exitButton;
-	}
-	
-	/**
-	 * \briet Zugriff auf das Startfenster
-	 * 
-	 * Gibt das Hauptfenster zurück, um auf Benutzeraktionen reagieren zu können.
-	 * @see StartController Klasse
-	 * @return Das Fenster der Startansicht
-	 */
-	public JFrame getWindow() {
-		return window;
-	}
 	
 	/**
      * \brief Klasse für Bildrand

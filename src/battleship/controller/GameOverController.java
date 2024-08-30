@@ -30,7 +30,7 @@ public class GameOverController {
     public GameOverController(String winnerName) {
         this.view = new GameOverView(winnerName);
         
-        view.getExitButton().addActionListener(e -> ExitButtonListener());
+        view.getButton("finishButton").addActionListener(e -> ExitButtonListener());
     }
 
     /**
