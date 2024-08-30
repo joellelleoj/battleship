@@ -9,16 +9,15 @@ import battleship.Main;
  * \brief Klasse für wiederverwendbare GUI-Elemente
  *
  * Diese Klasse enthält statische Methoden zum Erstellen und Konfigurieren 
- * von wiederverwendbaren GUI-Elementen, wie Schaltflächen, Gitterpanels 
- * und das Laden von Bildressourcen, die in verschiedenen Teilen der Anwendung verwendet werden.
+ * von wiederverwendbaren GUI-Elementen, wie Schaltflächen, Gitterpanels und Bildresourcen.
  */
 public class GuiManager {
+	
 	
 	/**
      * \brief Erstellt eine Schaltfläche
      *
      * Erstellt einen JButton mit einem einheitlichen Design.
-     *
      * @param text Der Text, der auf der Schaltfläche angezeigt wird.
      * @param fontSize Die Schriftgröße des Schaltflächentextes
      * @return Die erstellte Schaltfläche.
@@ -30,13 +29,13 @@ public class GuiManager {
         button.setForeground(new Color(255, 51, 153));
         return button;
     }
+    
 	
 	 /**
      * \brief Erstellt ein Gitterpanel
      *
      * Erstellt ein 10x10 Gitterpanel mit Beschriftungen für die Reihen und Spalten 
      * sowie Schaltflächen, die als Spielfeldzellen dienen.
-     *
      * @param buttons Das Gitter der Schaltflächen, das dem Panel hinzugefügt wird.
      * @param rows Die Anzahl der Zeilen des Gitters.
      * @param cols Die Anzahl der Spalten des Gitters.
@@ -75,6 +74,7 @@ public class GuiManager {
 		return gridPanel;
     }   
     
+    
     /**
      * \brief Konfiguriert die UIManager-Eigenschaften für JOptionPane-Dialoge.
      *
@@ -91,11 +91,11 @@ public class GuiManager {
         UIManager.put("Button.background", new Color(204, 153, 204)); 
     }
     
+    
     /**
      * \brief Erstellt ein Image-Icon
      *
      * Lädt ein Bild, skaliert es und gibt ein ImageIcon mit der angegebenen Größe zurück.
-     *
      * @param width Die Breite des Bildes.
      * @param height Die Höhe des Bildes.
      * @return Das erstellte ImageIcon.
@@ -105,5 +105,4 @@ public class GuiManager {
         Image resizedImage = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(resizedImage);
     }
-
 }
