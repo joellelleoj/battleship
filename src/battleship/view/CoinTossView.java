@@ -9,7 +9,6 @@ import java.awt.event.*;
  *
  * Erzeugt die grafische Benutzeroberfläche für den Münzwurf.
  * Sie bietet eine Schaltfläche zum Werfen der Münze und ein Label zur Anzeige des Ergebnisses.
- * @see CoinTossController Klasse zur Steuerung des Münzwurfs
  */
 public class CoinTossView {
 	private JFrame window;
@@ -42,34 +41,28 @@ public class CoinTossView {
         window.setVisible(true);
     }
 
+	/**
+     * \brief Setzt den Ergebnistext im Label
+     *
+     * @param text Der Text, der im Label als Ergebnis angezeigt wird
+     */
+    public void setResultText(String text) {
+        resultLabel.setText(text);
+    }
+    
     /**
      * \brief Setzt die Aktion für den Toss-Button
      * 
-     * Verbindet einen ActionListener mit der Schaltfläche, der beim Klicken auf die Schaltfläche ausgeführt wird.
      * @param actionListener Der ActionListener, der beim Klicken auf die Schaltfläche ausgeführt wird
-     * @see CoinTossController 
      */
     public void setTossButtonAction(ActionListener actionListener) {
         tossButton.addActionListener(actionListener);
     }
 
     /**
-     * \brief Setzt den Ergebnistext
-     *
-     * Setzt den Text im Label, das das Ergebnis des Münzwurfs anzeigt.
-     * @param text Der Text, der im Label als Ergebnis angezeigt wird
-     * @see CoinTossController 
-     */
-    public void setResultText(String text) {
-        resultLabel.setText(text);
-    }
-
-    /**
      * \brief Setzt den Text der Toss-Schaltfläche
      *
-     * Ändert den Text, der auf der Schaltfläche zum Werfen der Münze angezeigt wird.
      * @param text Der Text, der auf der Schaltfläche angezeigt wird
-     * @see CoinTossController
      */
     public void setTossButtonText(String text) {
         tossButton.setText(text);
@@ -77,9 +70,6 @@ public class CoinTossView {
 
     /**
      * \brief Entfernt alle ActionListener der Toss-Schaltfläche
-     *
-     * Entfernt alle an der Schaltfläche zum Werfen der Münze angehängten ActionListener.
-     * @see CoinTossController Klasse
      */
     public void removeTossButtonActionListeners() {
         for (ActionListener al : tossButton.getActionListeners()) {
@@ -88,10 +78,7 @@ public class CoinTossView {
     }
     
     /**
-     * \brief Schließt das Münzwurf Fenster
-     *     
-     * Schließt das Fenster der Münzwurf-Ansicht.
-     * @see CoinTossController Klasse
+     * \brief Schließt das Münzwurf Fenster   
      */
     public void disposeWindow() {
         window.dispose();
