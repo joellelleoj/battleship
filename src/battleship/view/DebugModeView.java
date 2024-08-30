@@ -10,9 +10,6 @@ import java.awt.*;
  * Sie bietet Schaltflächen, um den Spielerzug zu wechseln, 
  * Nebel (Fog) zu entfernen oder anzuwenden, und das Spiel automatisch zu gewinnen.
  * Zusätzlich wird eine Legende zur Erklärung der Farben und Symbole angezeigt.
- *
- * @see DebugMode Die Klasse zur Steuerung des Debug-Modus Fensters
- * @see GameBoardView Das Spielfeld, neben der dieses Fenster angezeigt wird.
  */
 public class DebugModeView implements ViewIF {
     private JFrame window;
@@ -21,12 +18,14 @@ public class DebugModeView implements ViewIF {
     private JButton applyFogButton;
     private JButton autoWinButton;
 
+    
     /**
      * \brief Konstruktor der DebugModeView Klasse
      *
      * Initialisiert das Fenster und die zugehörigen GUI-Komponenten für den Debug-Modus.
      */
     public DebugModeView(GameBoardView gameBoardView) {
+    	
         window = new JFrame("Debug Options");
         window.setResizable(false); 
         window.setSize(300, 500);
@@ -57,14 +56,34 @@ public class DebugModeView implements ViewIF {
         
         window.setVisible(true);
     }
+    
+    @Override
+    public JFrame getWindow() {
+        return window;
+    }
+    
+    @Override
+    public JButton getButton(String text) {
+        switch (text) {
+            case "switchTurnButton":
+                return switchTurnButton;
+            case "applyFogButton":
+                return applyFogButton;
+            case "removeFogButton":
+                return removeFogButton;
+            case "autoWinButton":
+                return autoWinButton;
+            default:
+                return null;
+        }
+    }
 
+    
     /**
 	 * \brief Erstellt eine Schaltfläche
 	 * 
-	 * Erstellt einen JButton mit unterschiedlichen Eigenschaften
-	 * 
+	 * Erstellt einen JButton mit unterschiedlichen Eigenschaften 
 	 * @param text Der angezeigte Text des Buttons
-	 * @see GuiManager.createButton(text, fontSize)
 	 * @return Den erstellten JButton 
 	 */
     private JButton createButton(String text) {
@@ -77,7 +96,6 @@ public class DebugModeView implements ViewIF {
      * \brief Erstellt das Panel für die Legende
      *
      * Erstellt und konfiguriert das Panel, das die Legende der Farben und Symbole enthält.
-     *
      * @return Das erstellte Panel für die Legende
      */
     private JPanel createLegendPanel() {        
@@ -100,7 +118,6 @@ public class DebugModeView implements ViewIF {
      * \brief Erstellt ein Element der Legende
      *
      * Erstellt ein einzelnes Element der Legende mit einer Farbkodierung und einer Beschreibung.
-     *
      * @param text Die Beschreibung des Elements
      * @param color Die Farbe des Elements (wenn null, wird ein Symbol angezeigt)
      * @return Das erstellte Panel für das Legendenelement
@@ -128,33 +145,6 @@ public class DebugModeView implements ViewIF {
     	itemPanel.add(descriptionLabel, BorderLayout.CENTER);
         itemPanel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
     	return itemPanel;
-    }
-
-    public JButton getButton(String text) {
-        switch (text) {
-            case "switchTurnButton":
-                return switchTurnButton;
-            case "applyFogButton":
-                return applyFogButton;
-            case "removeFogButton":
-                return removeFogButton;
-            case "autoWinButton":
-                return autoWinButton;
-            default:
-                return null;
-        }
-    }
-
- 
-
-
-    /**
-     * \brief Setzt das Debug-Modus Fenster sichtbar
-     *
-     * Zeigt das Fenster des Debug-Modus an.
-     */
-    public void setWindowVisible() {
-        window.setVisible(true);
     }
 
 }
