@@ -28,7 +28,7 @@ public class GridButtonView {
     /**
      * \brief Möglichen Zustände einer Schaltfläche
      */
-    public enum ButtonState { HIT, MISS, SHIP, MARKED, WATER, DEFAULT }
+    public enum ButtonState { HIT, MISS, SHIP, MARKED, WATER, HIT_SHIP, DEFAULT }
     
     
     /**
@@ -45,7 +45,6 @@ public class GridButtonView {
      * \brief Setzt den Zustand der Schaltfläche
      *
      * Basierend auf dem übergebenen Zustand und Symbol, wird das Aussehen der Schaltfläche angepasst.
-     * 
      * @param state Der Zustand der Schaltfläche
      * @param width Die Breite des Icons.
      * @param height Die Höhe des Icons
@@ -70,10 +69,13 @@ public class GridButtonView {
             case WATER:
                 button.setBackground(new Color(204, 255, 255));
                 break;
+            case HIT_SHIP:		// for seePlacement and Debug
+                button.setIcon(GuiManager.createImageIcon(width, height));
+                button.setBackground(new Color(255, 153, 204));
+                break;
             default:
                 button.setBackground(Color.WHITE);
                 break;
         }
     }
-
 }
