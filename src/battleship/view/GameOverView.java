@@ -8,7 +8,6 @@ import javax.swing.*;
  *
  * Erstellt die grafische Benutzeroberfläche für das Game-Over Fenster.
  * Sie zeigt den Gewinner des Spiels an und bietet eine Schaltfläche zum Beenden des Spiels.
- * @see GameOverController Klasse zur Steuerung des Fensters
  */
 public class GameOverView implements ViewIF { 
     private JFrame window;
