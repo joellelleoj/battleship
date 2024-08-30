@@ -24,14 +24,17 @@ public class StartController {
 	/**
 	 * \brief Konstruktor der StartController Klasse
 	 * 
-	 * Initialisiert den StartController und setzt das StartView
-	 * @param startView Das StartView Objekt, was gesteuert wird
+	 * Initialisiert den StartController und verknüpft die Aktionen der Schaltflächen 
+     * im Startfenster mit den entsprechenden Methoden.
+   	 * @param startView Das StartView Objekt, was gesteuert wird
 	 */
 	public StartController(StartView startView) {
 		this.startView = startView;
 		setDebugMode(false);
-        initialize();	}
+        initialize();	
+    }
 		
+	
 	/**
 	 * \brief Initialisiert die Steuerung
 	 * 
@@ -43,6 +46,7 @@ public class StartController {
 		startView.getButton("rulesButton").addActionListener(e -> showRules());
 		startView.getButton("exitButton").addActionListener(e -> System.exit(0));
 	}
+	
 		
 	/**
 	 * \brief Started das Spiel
@@ -52,21 +56,22 @@ public class StartController {
 	private void startGame() {
 		Player player1 = new Player("Player 1");
         Player player2 = new Player("Player 2");
-        
         new ShipPlacementController(new ShipPlacementView(player1.getName()), player1, player2);
-		startView.disposeWindow();
+		startView.getWindow().dispose();
 	}
 		
+	
 	/**
 	 * \brief Schaltet den Debug-Modus um
 	 * 
-	 * Aktiviert und deaktiviert den Debug Modus.
-	 */
+     * Aktiviert oder deaktiviert den Debug-Modus und aktualisiert den Text der Debug-Schaltfläche.
+  	 */
 	private void DebugMode() {
 		isDebugOn = !isDebugOn;
 		startView.toggleDebugButton(isDebugOn ? "Debug On" : "Debug Off");
 	}
 		
+	
 	/**
 	 * Zeigt die Spielregeln an
 	 * 
@@ -76,20 +81,20 @@ public class StartController {
 		new RulesView();
 	}
 		
-	/**
-	 * \brief Überprüft, ob der Debug-Modus aktiviert ist
-	 * 
-	 * @return True, wenn der Debug-Modus aktiviert ist, sonst False.
-	 */
-	public static boolean isDebugOn() {
-		return isDebugOn;
-	}
+
+	 /**
+     * \brief Überprüft, ob der Debug-Modus aktiviert ist
+     * 
+     * @return True, wenn der Debug-Modus aktiviert ist, sonst False
+     */
+    public static boolean isDebugOn() {
+        return isDebugOn;
+    }
 	
 	 /**
      * \brief Setzt den Debug-Modus
      * 
      * Aktiviert oder deaktiviert den Debug-Modus basierend auf dem übergebenen Parameter.
-     * 
      * @param isEnabled True, um den Debug-Modus zu aktivieren, sonst False
      */
 	public static void setDebugMode(boolean isEnabled) {
