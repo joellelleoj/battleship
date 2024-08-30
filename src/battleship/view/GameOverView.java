@@ -18,8 +18,6 @@ public class GameOverView implements ViewIF {
      * \brief Konstruktor der GameOverView Klasse
      *
      * Initialisiert das Fenster und die zugehörigen GUI-Komponenten.
-     * Zeigt den Namen des Gewinners und bietet Schaltflächen zum Beenden des Spiels.
-     *
      * @param winnerName Der Name des Spielers, der das Spiel gewonnen hat
      */
 	public GameOverView(String winnerName) {
@@ -48,20 +46,16 @@ public class GameOverView implements ViewIF {
         window.setVisible(true);
     }	
 
-    /**
-     * \brief Zugriff auf den Exit-Button
-     *
-     * Gibt den Exit-Button zurück, um auf Benutzeraktionen reagieren zu können.
-     *
-     * @return Der Button zum Beenden des Spiels
-     * @see GameOverController
-     */
-	public JButton getButton(String text) {
+    @Override
+    public JFrame getWindow() {
+        return window;
+    }
+    
+    @Override
+    public JButton getButton(String text) {
         if ("finishButton".equals(text)) {
             return finishButton;
         }
         return null;
     }
-   
- 
 }
