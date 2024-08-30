@@ -68,7 +68,7 @@ public class StartView implements ViewIF {
         ImageBorder border = new ImageBorder(resizedIcon, new Color(255, 204, 229));
 
         JPanel panel = (JPanel) window.getContentPane();
-        panel.setBorder(border);
+        panel.setBorder(createBorder());
         
        	window.setVisible(true);
 		
@@ -126,69 +126,17 @@ public class StartView implements ViewIF {
 	
 	
 	/**
-     * \brief Klasse für Bildrand
+     * \brief Methode für Bildrand
      *
      * Implementiert einen Rand (Border) für das Fenster
-     * aus einem Bild und einer Hintergrundfarbe.
+     * aus einem Bild.
      */
-	public class ImageBorder implements Border {
-		private final ImageIcon image;
-		private final Color backgroundColor;
-		
-		 /**
-         * \brief Konstruktor der ImageBorder Klasse
-         *
-         * Initialisiert den Rand mit dem gegebenen Bild und der Hintergrundfarbe.
-         * @param image Das Bild, das für den Rand verwendet wird
-         * @param backgroundColor Die Hintergrundfarbe des Randes
-         */
-		public ImageBorder(ImageIcon image, Color backgroundColor) {
-			this.image = image;
-			this.backgroundColor = backgroundColor;
-		}
-			
-		/**
-         * \brief Zeichnet den Rand
-         *
-         * Zeichnet den Rand um die Komponente.
-         * @param c Die Komponente, die den Rand verwendet
-         * @param g Das Grafik-Objekt zum Zeichnen des Randes
-         * @param x Die x-Koordinate des Randes
-         * @param y Die y-Koordinate des Randes
-         * @param width Die Breite des Randes
-         * @param height Die Höhe des Randes
-         */
-		public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
-	    	g.setColor(backgroundColor);
-	        g.fillRect(x, y, width, height);
-
-            for (int i = x; i < width; i += image.getIconWidth()) {
-            	g.drawImage(image.getImage(), i, y, null);		// oben
-                g.drawImage(image.getImage(), i, y + height - image.getIconHeight(), null);		// unten
-            }
-            for (int i = y; i < height; i += image.getIconHeight()) {
-            	g.drawImage(image.getImage(), x, i, null);		// links
-                g.drawImage(image.getImage(), x + width - image.getIconWidth(), i, null);		// rechts
-            }
-        }
-	        
-        /**
-         * \brief Gibt die Randeinsetzung zurück
-         * 
-         * @param c Die Komponente, die den Rand verwendet
-         * @return Die Insets des Randes
-         */
-        public Insets getBorderInsets(Component c) {
-	        return new Insets(image.getIconHeight(), image.getIconWidth(), image.getIconHeight(), image.getIconWidth());
-        }
-
-        /**
-         * \brief Überprüft die Deckkraft des Randes
-         * 
-         * @return True, wenn der Rand undurchsichtig ist, sonst False
-         */
-        public boolean isBorderOpaque() {
-            return true;
-        }
+	private Border createBorder() {
+		ImageIcon icon = new ImageIcon(Main.class.getResource("/battleship/resources/heart.png"));
+        Image resizedImage = icon.getImage().getScaledInstance(39, 40, Image.SCALE_SMOOTH);
+        ImageIcon resizedIcon = new ImageIcon(resizedImage);
+        Border border =  BorderFactory.createMatteBorder(40, 40, 40, 40, resizedIcon);
+        return border;
 	}
+
 }
