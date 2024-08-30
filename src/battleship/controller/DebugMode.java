@@ -20,7 +20,6 @@ public class DebugMode extends GameBoardController{
 	private DebugModeView debugModeView;
 	GridButtonView[][] player1Buttons;
 	GridButtonView[][] player2Buttons;
-	private boolean player1Turn;
     ImageIcon icon = GuiManager.createImageIcon(40, 40);
 
 
@@ -36,7 +35,6 @@ public class DebugMode extends GameBoardController{
 	public DebugMode(Player player1, Player player2, boolean playerOneStarts) {
 		super(player1, player2, playerOneStarts);
 		
-		this.player1Turn = playerOneStarts;
 		boardView = super.boardView;
 		this.player1Buttons = boardView.getPlayerOneButtons();
 		this.player2Buttons = boardView.getPlayerTwoButtons();
