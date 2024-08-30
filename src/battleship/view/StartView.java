@@ -62,10 +62,6 @@ public class StartView implements ViewIF {
 		picture.setBounds(125, 175, 200, 200);
 		window.add(picture);
         
-		ImageIcon icon = new ImageIcon(ImageBorder.class.getResource("/battleship/resources/heart.png"));
-        Image resizedImage = icon.getImage().getScaledInstance(50, 51, Image.SCALE_SMOOTH);
-        ImageIcon resizedIcon = new ImageIcon(resizedImage);
-        ImageBorder border = new ImageBorder(resizedIcon, new Color(255, 204, 229));
 
         JPanel panel = (JPanel) window.getContentPane();
         panel.setBorder(createBorder());
