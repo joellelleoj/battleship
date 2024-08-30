@@ -76,13 +76,34 @@ public class StartView implements ViewIF {
        	window.setVisible(true);
 		
 	}
+    
+    @Override
+    public JFrame getWindow() {
+        return window;
+    }
+    
+    @Override
+   	public JButton getButton(String text) {
+           switch (text) {
+               case "playButton":
+                   return playButton;
+               case "debugButton":
+                   return debugButton;
+               case "rulesButton":
+                   return rulesButton;
+               case "exitButton":
+                   return exitButton;
+               default:
+                   return null; 
+           }
+       }
 	
+    
 	/**
 	 * \brief Erstellt eine Schaltfläche
 	 * 
 	 * Erstellt einen JButton mit unterschiedlichen Eigenschaften
 	 * wie Text, Position und Design.
-	 * 
 	 * @param text Der angezeigte Text des Buttons
 	 * @param x Die x-Koordinate des Buttons
 	 * @param y Die y-Koordinate des Buttons
@@ -95,28 +116,7 @@ public class StartView implements ViewIF {
 		button.setBounds(x, y, 220, 80);
 		return button;
 	}
-	
 
-
-    public void disposeWindow() {
-        window.dispose();
-    }
-    
-    @Override
-	public JButton getButton(String text) {
-        switch (text) {
-            case "playButton":
-                return playButton;
-            case "debugButton":
-                return debugButton;
-            case "rulesButton":
-                return rulesButton;
-            case "exitButton":
-                return exitButton;
-            default:
-                return null; 
-        }
-    }
 	
 	/**
 	 * \brief Setzt den Text des Debug-Buttons
