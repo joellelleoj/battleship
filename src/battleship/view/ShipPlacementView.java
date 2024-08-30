@@ -12,26 +12,25 @@ import battleship.controller.StartController;
  * Es stellt ein 10x10 Gitter sowie Schaltflächen für das Drehen, Rückgängigmachen
  * und Bestätigen der Schiffplatzierung bereit.
  * 
- * @see ShipPlacementController Klasse zur Steuerung der Schiffplatzierung
+ * @see ShipPlacementController Klasse zur Steuerung der Schiffsplatzierung.
+ * @see StartView Die Startansicht, zu der zurückgekehrt wird, wenn das Fenster geschlossen wird.
+ * @see StartController Die Steuerungsklasse für die Startansicht.
  */
 public class ShipPlacementView implements ViewIF {
 	private JFrame window;
-	private GridButtonView[][] gridButtons = new GridButtonView[10][10];
+	private GridButtonView[][] gridButtons;
     private JButton rotateButton;
     private JButton undoButton;
     private JButton confirmButton;
     private JLabel shipNameLabel;
     
+    
     /**
-     * \brief Konstruktor der ShipPlacementView Klasse
+     * \brief Konstruktor der ShipPlacementView-Klasse
      * 
-     * Initialisiert das Fenster und die zugehörigen GUI-Komponenten. 
-     * Es wird ein 10x10 Gitter angezeigt mit Beschriftung der x- und y-Achsen, 
-     * sowie mehrere Schaltflächen. Setzt das Layout und Design der Komponenten.
-     * 
-     * @param name Der Name des Spielers, der seine Schiffe platziert
-     * @see StartView Die Startansicht, zu der zurückgekehrt wird, wenn das Fenster geschlossen wird.
-     * @see StartController Die Steuerungsklasse für die Startansicht.
+     * Initialisiert das Fenster und die GUI-Komponenten für die Schiffsplatzierung. 
+     * Das Fenster enthält ein 10x10-Gitter und Steuerungselemente für die Platzierung.
+     * @param name Der Name des Spielers, der seine Schiffe platziert.
      */
     public ShipPlacementView(String name) {
     	
@@ -78,18 +77,12 @@ public class ShipPlacementView implements ViewIF {
          window.setVisible(true);
     }
     
-    
-    /**
-     * \brief Zugriff auf das Gitter
-     * 
-     * Gibt das 10x10 Gitter der Schaltflächen zurück, die zur Platzierung der Schiffe verwendet werden.
-     * @return Das 10x10 Gitter der Schaltflächen
-     * @see ShipPlacementController Klasse
-     */
-    public GridButtonView[][] getGridButtons() {
-    	return gridButtons;
+    @Override
+    public JFrame getWindow() {
+        return window;
     }
     
+    @Override
     public JButton getButton(String text) {
         switch (text) {
             case "rotateButton":
@@ -99,40 +92,34 @@ public class ShipPlacementView implements ViewIF {
             case "confirmButton":
                 return confirmButton;
             default:
-                return null; 
+                return null;
         }
     }
     
-
+    /**
+     * \brief Zugriff auf das Gitter
+     * 
+     * @return Das Gitter der Schaltflächen für die Schiffsplatzierung.
+     */
+    public GridButtonView[][] getGridButtons() {
+    	return gridButtons;
+    }
     
     /**
      * \brief Zeigt den Confirm-Button an
      * 
      * Macht die Confirm-Schaltfläche sichtbar, nachdem alle Schiffe platziert wurden.
-     * @see ShipPlacementController Klasse
      */
     public void showConfirmButton() {
     	confirmButton.setVisible(true);
     }
     
-   
+    /**
+     * \brief Setzt den Namen des aktuellen Schiffes im Label.
+     * 
+     * @param shipName Der Name des Schiffes, das platziert wird.
+     */
     public void setShipName(String shipName) {
     	shipNameLabel.setText(shipName);
     }
-    
-    
-    
-    
-
-
-	public void disposeWindow() {
-		window.dispose();		
-	}
-
-
-	public JFrame getWindow() {
-		return window;
-	}
-
-
 }
