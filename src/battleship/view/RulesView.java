@@ -10,7 +10,6 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
  * Erzeugt die grafische Benutzeroberfläche zur Anzeige der Spielregeln.
  * Die Regeln werden in einem Textbereich (JTextArea) angezeigt, der innerhalb eines ScrollPane liegt,
  * um das Scrollen durch die Regeln zu ermöglichen.
- * @see StartView Die Startansichtsklasse, von der aus diese Ansicht aufgerufen werden kann.
  */
 public class RulesView {
 
@@ -19,7 +18,6 @@ public class RulesView {
      *
      * Initialisiert das Fenster und andere GUI-Komponenten.
      * Setzt das Layout und Design der Komponenten.
-     * Die Regeln werden in einem TextArea mit Scrolleiste angezeigt.
      */
 	public RulesView() {
 		
