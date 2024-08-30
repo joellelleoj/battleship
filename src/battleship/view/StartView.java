@@ -11,9 +11,6 @@ import battleship.Main;
  * Erzeugt die grafische Benutzeroberfläche für das Startfenster des Spiels. 
  * Es stellt die Benutzeroptionen bereit, um das Spiel zu starten, den Debug-Modus
  * zu aktivieren, die Spielregeln anzuzeigen oder das Spiel zu beenden.
- * 
- * @see Main Hauptklasse des Spiels
- * @see StartController Klasse zur Steuerung des Startfensters
  */
 public class StartView implements ViewIF {
 	private JFrame window;
@@ -108,7 +105,6 @@ public class StartView implements ViewIF {
 	 * @param x Die x-Koordinate des Buttons
 	 * @param y Die y-Koordinate des Buttons
 	 * @return Den erstellten JButton 
-	 * @see GuiManager.createButton(text, fontSize)
 	 */
 	private JButton createButton(String text, int x, int y) {
 		JButton button = GuiManager.createButton(text, 30);
@@ -123,7 +119,6 @@ public class StartView implements ViewIF {
 	 *      
 	 * Setzt den angezeigten Text des Debug-Buttons basierend auf dem aktuellen Status.
 	 * @param text Der anzuzeigende Text
-	 * @see StartController Klasse
 	 */
 	public void toggleDebugButton(String text) {
         debugButton.setText(text);
@@ -144,7 +139,6 @@ public class StartView implements ViewIF {
          * \brief Konstruktor der ImageBorder Klasse
          *
          * Initialisiert den Rand mit dem gegebenen Bild und der Hintergrundfarbe.
-         *
          * @param image Das Bild, das für den Rand verwendet wird
          * @param backgroundColor Die Hintergrundfarbe des Randes
          */
@@ -157,7 +151,6 @@ public class StartView implements ViewIF {
          * \brief Zeichnet den Rand
          *
          * Zeichnet den Rand um die Komponente.
-         *
          * @param c Die Komponente, die den Rand verwendet
          * @param g Das Grafik-Objekt zum Zeichnen des Randes
          * @param x Die x-Koordinate des Randes
@@ -192,7 +185,6 @@ public class StartView implements ViewIF {
         /**
          * \brief Überprüft die Deckkraft des Randes
          * 
-         * Gibt an, ob der Rand undurchsichtig ist
          * @return True, wenn der Rand undurchsichtig ist, sonst False
          */
         public boolean isBorderOpaque() {
