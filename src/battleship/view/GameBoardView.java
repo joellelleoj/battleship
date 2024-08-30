@@ -15,9 +15,9 @@ import battleship.controller.StartController;
  *
  * @see GameBoardController Klasse zur Steuerung des Spielfeldes
  */
-public class GameBoardView {
-    private JButton[][] player1Buttons = new JButton[10][10];
-    private JButton[][] player2Buttons = new JButton[10][10];
+public class GameBoardView implements ViewIF {
+	private final GridButtonView[][] player1Buttons = new GridButtonView[10][10];
+    private final GridButtonView[][] player2Buttons = new GridButtonView[10][10];
     private JLabel turnIndicatorLabel;
     private JLabel actionDescriptionLabel;
     private static JFrame window;
@@ -114,7 +114,7 @@ public class GameBoardView {
      * @param playerName Der Name des Spielers, dessen Gitter erstellt wird
      * @return Gibt das erstellte Gitter zurück
      */
-    private JPanel createGridPanel(JButton[][] gridButtons, String playerName) {    	
+    private JPanel createGridPanel(GridButtonView[][] gridButtons, String playerName) {    	
     	JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(255, 204, 229));
 
@@ -137,7 +137,7 @@ public class GameBoardView {
      * @return Das Gitter der Schaltflächen für Spieler 1
      * @see GameBoardController
      */
-    public JButton[][] getPlayerOneButtons() {
+    public GridButtonView[][] getPlayerOneButtons() {
         return player1Buttons;
     }
 
@@ -149,7 +149,7 @@ public class GameBoardView {
      * @return Das Gitter der Schaltflächen für Spieler 2
      * @see GameBoardController
      */
-    public JButton[][] getPlayerTwoButtons() {
+    public GridButtonView[][] getPlayerTwoButtons() {
         return player2Buttons;
     }
 
@@ -176,54 +176,25 @@ public class GameBoardView {
     public void setActionDescription(String text) {
         actionDescriptionLabel.setText(text);
     }
-    
-    /**
-     * \brief Zugriff auf den Mark-Button
-     *
-     * Gibt die Schaltfläche zurück, die zum Markieren von Zügen verwendet wird.
-     *
-     * @return Der Button um Zellen zu markieren
-     * @see GameBoardController
-     */
-    public JButton getMarkButton() {
-        return markButton;
-    }
 
-    /**
-     * \brief Zugriff auf den Undo-Button
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um eine Markierung rückgängig zu machen.
-     *
-     * @return Der Button um Markierung rückgängig zu machen.
-     * @see GameBoardController
-     */
-    public JButton getUndoMarkButton() {
-        return undoMarkButton;
-    }
 
-    /**
-     * \brief Zugriff auf den Cancel-Mark-Button
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um eine Markierung abzubrechen.
-     *
-     * @return Der Button um Markierungen abzubrechen.
-     * @see GameBoardController
-     */
-    public JButton getCancelMarkButton() {
-        return cancelMarkButton;
+    public JButton getButton(String text) {
+        switch (text) {
+            case "markButton":
+                return markButton;
+            case "undoMarkButton":
+                return undoMarkButton;
+            case "cancelMarkButton":
+                return cancelMarkButton;
+            case "viewPlacementButton":
+                return viewPlacementButton;
+            default:
+                return null;
+        }
     }
     
-    /**
-     * \brief Zugriff auf den View-Placement-Button
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um das Platzierungsgitter anzusehen.
-     *
-     * @return Der Button um das Platzierungsgitter anzusehen
-     * @see GameBoardController
-     */
-    public JButton getViewPlacementButton() {
-    	return viewPlacementButton;
-    }
+    
+   
 
     /**
      * \brief Aktiviert oder deaktiviert das Gitter für Spieler 1
@@ -259,11 +230,11 @@ public class GameBoardView {
      * @param enabled True, um alle Schaltflächen zu aktivieren, False um sie zu deaktivieren
      * @see GameBoardController
      */
-    private void setGridEnabled(JButton[][] buttons, boolean enabled) {
+    private void setGridEnabled(GridButtonView[][] buttons, boolean enabled) {
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                buttons[i][j].setEnabled(enabled);
-            }
+                buttons[i][j].getButton().setEnabled(enabled);
+                }
         }
     }
 
@@ -275,18 +246,9 @@ public class GameBoardView {
      * @return Das Hauptfenster der Spielfeldansicht
      * @see GameBoardController 
      */
-    public static JFrame getWindow() {
+    public JFrame getWindow() {
         return window;
     }
-    
-    /**
-     * \brief Schließt das Spielfeldfenster
-     *
-     * Schließt das Fenster der Spielfeldansicht.
-     *
-     * @see GameBoardController
-     */
-    public void disposeWindow() {
-        window.dispose();
-    }
+  
+
 }

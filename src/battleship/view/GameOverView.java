@@ -10,9 +10,9 @@ import javax.swing.*;
  * Sie zeigt den Gewinner des Spiels an und bietet eine Schaltfläche zum Beenden des Spiels.
  * @see GameOverController Klasse zur Steuerung des Fensters
  */
-public class GameOverView { 
+public class GameOverView implements ViewIF { 
     private JFrame window;
-    private JButton exitButton;
+    private JButton finishButton;
 
     /**
      * \brief Konstruktor der GameOverView Klasse
@@ -40,8 +40,8 @@ public class GameOverView {
 	    JPanel controlPanel = new JPanel();
         controlPanel.setBackground(new Color(255, 204, 229));
 
-        exitButton = GuiManager.createButton("Exit", 15);
-        controlPanel.add(exitButton);
+        finishButton = GuiManager.createButton("Exit", 15);
+        controlPanel.add(finishButton);
 
         window.add(controlPanel, BorderLayout.SOUTH);
 
@@ -56,19 +56,12 @@ public class GameOverView {
      * @return Der Button zum Beenden des Spiels
      * @see GameOverController
      */
-    public JButton getExitButton() {
-    	return exitButton;
+	public JButton getButton(String text) {
+        if ("finishButton".equals(text)) {
+            return finishButton;
+        }
+        return null;
     }
-    
-    /**
-     * \brief Schließt das Game-Over Fenster
-     *
-     * Schließt das Fenster der Game-Over-Ansicht.
-     *
-     * @see GameOverController
-     */
-    public void disposeWindow() {
-        window.dispose();
-    }
-    
+   
+ 
 }

@@ -14,7 +14,7 @@ import java.awt.*;
  * @see DebugMode Die Klasse zur Steuerung des Debug-Modus Fensters
  * @see GameBoardView Das Spielfeld, neben der dieses Fenster angezeigt wird.
  */
-public class DebugModeView {
+public class DebugModeView implements ViewIF {
     private JFrame window;
     private JButton switchTurnButton;
     private JButton removeFogButton;
@@ -26,7 +26,7 @@ public class DebugModeView {
      *
      * Initialisiert das Fenster und die zugehörigen GUI-Komponenten für den Debug-Modus.
      */
-    public DebugModeView() {
+    public DebugModeView(GameBoardView gameBoardView) {
         window = new JFrame("Debug Options");
         window.setResizable(false); 
         window.setSize(300, 500);
@@ -34,8 +34,8 @@ public class DebugModeView {
         window.setLayout(new BoxLayout(window.getContentPane(), BoxLayout.Y_AXIS));
     	window.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         
-        int x = GameBoardView.getWindow().getX() + GameBoardView.getWindow().getWidth();
-        int y = GameBoardView.getWindow().getY();
+        int x = gameBoardView.getWindow().getX() + gameBoardView.getWindow().getWidth();
+        int y = gameBoardView.getWindow().getY();
         window.setLocation(x + 10, y + 50);
 
         switchTurnButton = createButton("Switch Player");
@@ -130,53 +130,22 @@ public class DebugModeView {
     	return itemPanel;
     }
 
-    /**
-     * \brief Zugriff auf den Switch-Turn-Button 
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um den Spielerzug zu wechseln.
-     *
-     * @return Die Schaltfläche zum Spielerwechsel
-     * @see DebugModeController
-     */
-    public JButton getswitchTurnButton() {
-        return switchTurnButton;
-    }
-    
-    /**
-     * \brief Zugriff auf den Apply-Fog-Button 
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um die Platzierungen wieder zu verstecken.
-     *
-     * @return Die Schaltfläche zum Anwenden des Nebels (Fog)
-     * @see DebugModeController
-     */
-    public JButton getApplyFogButton() {
-    	return applyFogButton;
+    public JButton getButton(String text) {
+        switch (text) {
+            case "switchTurnButton":
+                return switchTurnButton;
+            case "applyFogButton":
+                return applyFogButton;
+            case "removeFogButton":
+                return removeFogButton;
+            case "autoWinButton":
+                return autoWinButton;
+            default:
+                return null;
+        }
     }
 
-    /**
-     * \brief Zugriff auf den Remove-Fog-Button
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um die versteckten Platzierungen aufzudecken.
-     *
-     * @return Die Schaltfläche zum Entfernen des Nebels (Fog)
-     * @see DebugModeController
-     */
-    public JButton getRemoveFogButton() {
-        return removeFogButton;
-    }
-
-	/**
-     * \brief Zugriff auf den Auto-Win-Button
-     *
-     * Gibt die Schaltfläche zurück, die verwendet wird, um das Spiel automatisch zu beenden.
-     *
-     * @return Die Schaltfläche zum automatischen Gewinn des Spiels
-     * @see DebugModeController
-     */
-    public JButton getautoWinButton() {
-        return autoWinButton;
-    }
+ 
 
 
     /**
@@ -188,16 +157,6 @@ public class DebugModeView {
         window.setVisible(true);
     }
 
-    /**
-     * \brief Schließt das Debug-Modus Fenster
-     *
-     * Schließt das Fenster des Debug-Modus.
-     *
-     * @see DebugModeController
-     */
-    public void disposeWindow() {
-        window.dispose();
-    }
 }
 
 

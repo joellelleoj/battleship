@@ -5,10 +5,10 @@ import battleship.Main;
 import battleship.model.Cell;
 import battleship.view.GameBoardView;
 import battleship.view.GameOverView;
+import battleship.view.GridButtonView;
 import battleship.view.GuiManager;
 import battleship.view.SeePlacementView;
 
-import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
 
@@ -54,7 +54,6 @@ public class GameBoardController {
         
         boardView = new GameBoardView(player1.getName(), player2.getName());
         initializeBoardView();
-
         updateTurnIndicator();
         updateGridStates();
     }
@@ -67,23 +66,25 @@ public class GameBoardController {
      * Sie richtet auch die Steuerungselemente wie Markieren, Rückgängig machen und Ansehen der Platzierung ein.
      */
     private void initializeBoardView() {
-    	JButton[][] player1Buttons = boardView.getPlayerOneButtons();
-        JButton[][] player2Buttons = boardView.getPlayerTwoButtons();
+    	GridButtonView[][] player1Buttons = boardView.getPlayerOneButtons();
+    	GridButtonView[][] player2Buttons = boardView.getPlayerTwoButtons();
 
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
                 int row = i;
                 int col = j;
 
-                player1Buttons[i][j].addActionListener(e -> handleButtonClick(player1, player2, player1Buttons, row, col));
-                player2Buttons[i][j].addActionListener(e -> handleButtonClick(player2, player1, player2Buttons, row, col));
+                player1Buttons[i][j].getButton().addActionListener(e -> playerMoves(player1, player2, player1Buttons, row, col));
+                player2Buttons[i][j].getButton().addActionListener(e -> playerMoves(player2, player1, player2Buttons, row, col));
             }
         }
         
-        boardView.getMarkButton().addActionListener(e -> enterMarkingMode());
-        boardView.getUndoMarkButton().addActionListener(e -> enterUndoMarkingMode());
-        boardView.getCancelMarkButton().addActionListener(e -> exitMarkingMode());
-        boardView.getViewPlacementButton().addActionListener(e -> showPlacementView());
+        boardView.getButton("markButton").addActionListener(e -> enterMarkingMode());
+        boardView.getButton("undoMarkButton").addActionListener(e -> enterUndoMarkingMode());
+        boardView.getButton("cancelMarkButton").addActionListener(e -> exitMarkingMode());
+        boardView.getButton("viewPlacementButton").addActionListener(e -> showPlacementView(getCurrentPlayer()));
+        
+        boardView.setActionDescription("  ");
     }
     
     /**
@@ -121,13 +122,11 @@ public class GameBoardController {
      *
      * Öffnet eine neue Ansicht, die die Platzierung der Schiffe des aktuellen Spielers zeigt.
      */
-    private void showPlacementView() {
+    private void showPlacementView(Player player) {
         if (currentPlacementView == null) {
-            if (player1Turn) {
-                currentPlacementView = new SeePlacementView(player1);
-            } else {
-                currentPlacementView = new SeePlacementView(player2);
-            }
+            SeePlacementView placementView = new SeePlacementView(boardView, player.getName());
+            new SeePlacementController(placementView, player);
+            currentPlacementView = placementView;
 
             currentPlacementView.getWindow().addWindowListener(new WindowAdapter() {
                 public void windowClosing(WindowEvent e) {
@@ -135,6 +134,17 @@ public class GameBoardController {
                 }
             });
         }
+    }
+ 
+    /**
+     * \brief Gibt den aktuellen Spieler zurück
+     *
+     * Hilfsmethode, um den Spieler zu erhalten, der aktuell am Zug ist.
+     *
+     * @return Der aktuelle Spieler
+     */
+    private Player getCurrentPlayer() {
+        return player1Turn ? player1 : player2;
     }
 
     /**
@@ -151,56 +161,51 @@ public class GameBoardController {
      * @param col Die Spalte des geklickten Feldes
      * @pre Das Spiel muss aktiv sein und der Spieler muss an der Reihe sein
      */
-    private void handleButtonClick(Player currentPlayer, Player opponent, JButton[][] currentButtons, int row, int col) {
-        ImageIcon resizedIcon = GuiManager.createImageIcon(40, 40);
-
+    private void playerMoves(Player currentPlayer, Player opponent, GridButtonView[][] buttons, int row, int col) {        
+    	ImageIcon resizedIcon = GuiManager.createImageIcon(35, 35);
         Cell cell = opponent.getGrid().getCell(row, col);
 
         if (isMarkingMode) {
-            if (!cell.isHit()) {
-                currentButtons[row][col].setBackground(new Color(0, 255, 128)); 
-                cell.setMarked(true); 
-            }
-        } else if (isUndoMarkingMode) {
-            if (cell.isMarked()) {
-                currentButtons[row][col].setBackground(Color.WHITE); 
-                cell.setMarked(false); 
-            }
-        } else {
-
-            if (cell.isHit()) {
-                return; 
-            }
-
-            String actionDescription;
-            if (cell.isOccupied()) {
-                currentButtons[row][col].setIcon(resizedIcon); 
-                currentButtons[row][col].setBackground(Color.WHITE);
-                cell.hit();
-                currentPlayer.incrementHitCount();            
-                if (cell.getShip().isSunk()) {
-                    actionDescription = currentPlayer.getName() + " sunk a ship";
-                } else {
-                    actionDescription = currentPlayer.getName() + " hit a ship";
-                }
+        	if (!cell.isHit()) {
+                buttons[row][col].setButtonState(GridButtonView.ButtonState.MARKED, null);                cell.setMarked(true);
+        	}
+            } else if (isUndoMarkingMode) {
+            	if (cell.isMarked()) {
+                    buttons[row][col].setButtonState(GridButtonView.ButtonState.DEFAULT, null);
+                    cell.setMarked(false);
+            	}
             } else {
-                currentButtons[row][col].setBackground(new Color(24, 168, 216));
-                cell.hit();
-                actionDescription = "Miss";
-            }
-            currentButtons[row][col].setEnabled(false); 
-            currentButtons[row][col].removeMouseListener(currentButtons[row][col].getMouseListeners()[0]);
-
-            boardView.setActionDescription(actionDescription);
-
-            if (currentPlayer.hasAllShipsSunk()) {
-                endGame(currentPlayer.getName() + " Wins");
-            } else if (!isDebugOn) {
-                switchTurn();
-            }
+            if (cell.isHit()) return;
+            hitAction(currentPlayer, opponent, buttons[row][col], cell, resizedIcon);
+            checkGameStatus(currentPlayer);
         }
     }
 
+   
+    
+    private void checkGameStatus(Player currentPlayer) {
+        if (currentPlayer.hasWon()) {
+            endGame(currentPlayer.getName() + " Wins");
+        } else if (!isDebugOn) {
+            switchTurn();
+        }
+    }
+    
+    private void hitAction(Player currentPlayer, Player opponent, GridButtonView button, Cell cell, ImageIcon icon) {
+        if (cell.isHit()) return;
+        
+        cell.hit();
+        
+        if (cell.hasShip()) {
+            button.setButtonState(GridButtonView.ButtonState.HIT, icon);
+            boardView.setActionDescription(cell.getShip().isSunk() ? currentPlayer.getName() + " sunk a ship" : currentPlayer.getName() + " hit a ship");
+            currentPlayer.incrementHitCount();
+        } else {
+            button.setButtonState(GridButtonView.ButtonState.MISS, null);
+            boardView.setActionDescription("Miss");
+        }
+    }
+    
     /**
      * \brief Wechselt den Spielzug zum anderen Spieler
      *
@@ -225,8 +230,7 @@ public class GameBoardController {
      * Aktualisiert das Label, das anzeigt, welcher Spieler an der Reihe ist.
      */
     private void updateTurnIndicator() {
-        String turnText = player1Turn ? "Player 1's Turn" : "Player 2's Turn";
-        boardView.setTurnIndicator(turnText);
+        boardView.setTurnIndicator(player1Turn ? "Player 1's Turn" : "Player 2's Turn");
     }
 
     /**
