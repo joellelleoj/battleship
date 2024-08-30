@@ -1,18 +1,16 @@
 package battleship.controller;
 
-import javax.swing.*;
 import battleship.model.*;
 import battleship.view.DebugModeView;
 import battleship.view.GridButtonView;
-import battleship.view.GuiManager;
 import battleship.model.Player;
 
 /**
  * \brief Steuerungsklasse für den Debug-Modus
  *
- * Diese Klasse erweitert die Spiellogik um Debug-Funktionen, die es ermöglichen, das Spiel zu manipulieren,
- * indem der Spieler den Spielzug wechselt, Nebel entfernt oder hinzufügt und ein Spiel automatisch gewinnt.
- *
+ * Erweitert die Spiellogik um Debug-Funktionen, die es ermöglichen, das Spiel zu manipulieren,
+ * Der Spieler kann den Spielzug selber wechseln, den Nebel auf den Spielfeldern entfernen 
+ * oder hinzufügen und einen automatischen Sieg erzwingen.
  * @see GameBoardController Die Hauptsteuerungsklasse für das Spiel.
  * @see DebugModeView Die Ansicht, die die Debug-Optionen darstellt.
  */
@@ -20,8 +18,6 @@ public class DebugMode extends GameBoardController{
 	private DebugModeView debugModeView;
 	GridButtonView[][] player1Buttons;
 	GridButtonView[][] player2Buttons;
-    ImageIcon icon = GuiManager.createImageIcon(40, 40);
-
 
 	/**
      * \brief Konstruktor der DebugMode Klasse
@@ -46,7 +42,8 @@ public class DebugMode extends GameBoardController{
 	 /**
      * \brief Initialisiert die Steuerung des Debug-Modus
      *
-     * Weist den Schaltflächen des Debug-Modus die entsprechenden Aktionen zu.
+     * Verknüpft die Debug-Schaltflächen mit den entsprechenden Aktionen:
+     * Spielerwechsel, Nebel anwenden/entfernen und automatischer Sieg.
      */
 	public void initDebugModeController() {
         debugModeView.getButton("switchTurnButton").addActionListener(e -> switchTurn());
@@ -70,13 +67,10 @@ public class DebugMode extends GameBoardController{
      * \brief Erzwingt einen automatischen Sieg für den aktuellen Spieler
      *
      * Beendet das Spiel und erklärt den aktuellen Spieler zum Gewinner.
-     *
      * @param currentPlayer Der Spieler, der den automatischen Sieg erhält
      */
 	private void autoWin(Player currentPlayer) {
-			 endGame(currentPlayer.getName() + " Wins");
-
-			
+			 endGame(currentPlayer.getName() + " Wins");	
 	}
 	
 	  /**
@@ -95,25 +89,26 @@ public class DebugMode extends GameBoardController{
 
 	                if (!cell.isHit()) {
 	                	if (cell.isMarked()) {
-	                		button.setButtonState(GridButtonView.ButtonState.MARKED, null);
+	                		button.setButtonState(GridButtonView.ButtonState.MARKED, 35, 35);
 	                        cell.setMarked(true); 
 
 	                	} else {
-	                		button.setButtonState(GridButtonView.ButtonState.DEFAULT, null);
+	                		button.setButtonState(GridButtonView.ButtonState.DEFAULT, 35, 35);
 	                        cell.setMarked(false);
 	                	}
 	       
 	                } else {
 	                    if (cell.hasShip()) {
-	                    	button.setButtonState(GridButtonView.ButtonState.HIT, icon); 
+	                    	button.setButtonState(GridButtonView.ButtonState.HIT, 35, 35); 
 	                    } else {
-	                    	button.setButtonState(GridButtonView.ButtonState.MISS, null);
-	                    	}
+	                    	button.setButtonState(GridButtonView.ButtonState.MISS, 35, 35);
+	                    }
 	                }
 	            }
 	        }
 	    }
 		
+	 
 	 /**
 	  * \brief Entfernt den Nebel vom Spielfeld
 	  *
@@ -123,7 +118,6 @@ public class DebugMode extends GameBoardController{
 	  * @param buttons Das Gitter der Schaltflächen, das aktualisiert wird
 	  */
 	 private void removeFog(Player player, GridButtonView[][] buttons) {
-
 	        for (int row = 0; row < 10; row++) {
 	            for (int col = 0; col < 10; col++) {
 	                Cell cell = player.getGrid().getCell(row, col);
@@ -131,31 +125,20 @@ public class DebugMode extends GameBoardController{
 
 	                if (cell.isHit()) {
 	                    if (cell.hasShip()) {
-	                    	button.setButtonState(GridButtonView.ButtonState.HIT, icon);
-	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, null);
+	                    	button.setButtonState(GridButtonView.ButtonState.HIT, 35, 35);
+	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, 35, 35);
 	                    	} else {
-	                    	button.setButtonState(GridButtonView.ButtonState.MISS, null); 
+	                    	button.setButtonState(GridButtonView.ButtonState.MISS, 35, 35); 
 	                    }
 	                } else {
 	                    if (cell.hasShip()) {
-	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, null); 
+	                    	button.setButtonState(GridButtonView.ButtonState.SHIP, 35, 35); 
 	                    } else {
-	                        button.setButtonState(GridButtonView.ButtonState.WATER, null); 
+	                        button.setButtonState(GridButtonView.ButtonState.WATER, 35, 35); 
 	                    }
 	                }
 	            }
 	        }
 	    }
-
-	    
-	 /**
-	  * \brief Gibt die Debug-Ansicht zurück
-	  *
-	  * @return Die Debug-Ansicht
-	  */
-	 public DebugModeView getDebugModeView() {
-	        return this.debugModeView;
-	 }
-
-}
+	}
 	
