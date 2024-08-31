@@ -8,7 +8,7 @@ import battleship.view.StartView;
 /**
  * \brief Steuerung für das Startfenster
  * 
- * Verwalter die Logik und Benutzerinteraktionen im Startfenster. 
+ * Verwaltet die Logik und Benutzerinteraktionen im Startfenster. 
  * Verbindet die Schaltlächen mit den entsprechenden Aktionen, wie Spielstart, 
  * Umschalten des Debug-Modus, Anzeigen der Spielregeln und Beenden des Spiels
  *
@@ -18,7 +18,7 @@ import battleship.view.StartView;
  * @see RulesView Die Ansichtsklasse zur Anzeige der Spielregeln.
  */
 public class StartController {
-	private StartView startView;
+	private StartView view;
 	private static boolean isDebugOn = false;
 	
 	/**
@@ -28,8 +28,8 @@ public class StartController {
      * im Startfenster mit den entsprechenden Methoden.
    	 * @param startView Das StartView Objekt, was gesteuert wird
 	 */
-	public StartController(StartView startView) {
-		this.startView = startView;
+	public StartController(StartView view) {
+		this.view = view;
 		setDebugMode(false);
         initialize();	
     }
@@ -41,10 +41,10 @@ public class StartController {
 	 * Verbindet die Schaltflächen mit den entsprechenden Aktionen.
 	 */
 	public void initialize() {
-		startView.getButton("playButton").addActionListener(e -> startGame());
-		startView.getButton("debugButton").addActionListener(e -> DebugMode());
-		startView.getButton("rulesButton").addActionListener(e -> showRules());
-		startView.getButton("exitButton").addActionListener(e -> System.exit(0));
+		view.getButton("playButton").addActionListener(e -> startGame());
+		view.getButton("debugButton").addActionListener(e -> debugMode());
+		view.getButton("rulesButton").addActionListener(e -> showRules());
+		view.getButton("exitButton").addActionListener(e -> System.exit(0));
 	}
 	
 		
@@ -57,7 +57,7 @@ public class StartController {
 		Player player1 = new Player("Player 1");
         Player player2 = new Player("Player 2");
         new ShipPlacementController(new ShipPlacementView(player1.getName()), player1, player2);
-		startView.getWindow().dispose();
+        view.getWindow().dispose();
 	}
 		
 	
@@ -66,9 +66,9 @@ public class StartController {
 	 * 
      * Aktiviert oder deaktiviert den Debug-Modus und aktualisiert den Text der Debug-Schaltfläche.
   	 */
-	private void DebugMode() {
+	private void debugMode() {
 		isDebugOn = !isDebugOn;
-		startView.toggleDebugButton(isDebugOn ? "Debug On" : "Debug Off");
+		view.toggleDebugButton(isDebugOn ? "Debug On" : "Debug Off");
 	}
 		
 	
