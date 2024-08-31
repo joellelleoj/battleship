@@ -9,11 +9,12 @@ import battleship.view.CoinTossView;
  * \brief Steuerung für den Münzwurf
  *
  * Verwaltet die Logik für den Münzwurf, um zu bestimmen, welcher Spieler das Spiel beginnt.
- * Sie zeigt das Ergebnis des Münzwurfs an und startet das Spiel, entweder im Debug-Modus oder im normalen Modus.
- * @see CoinTossView Die Ansichtsklasse, die das Fenster für den Münzwurf erstellt.
+ * Sie zeigt das Ergebnis des Münzwurfs an und initialisert den Spielstart, 
+ * entweder im Debug-Modus oder im normalen Modus.
+ * @see CoinTossView Ansichtsklasse, die das Fenster für den Münzwurf verwaltet.
  */
 public class CoinTossController {
-	private CoinTossView coinTossView;
+	private CoinTossView view;
     private Player player1;
     private Player player2;
     private boolean isDebugOn;
@@ -21,17 +22,17 @@ public class CoinTossController {
     /**
      * \brief Konstruktor der CoinTossController Klasse
      *
-     * Initialisiert die Steuerung für den Münzwurf und setzt die Spieler, die Ansicht
-     * und den aktuellen Status des Debug-Modus.
+     * Setzt die beiden Spieler, die View-Komponente,  den aktuellen Status
+     * des  Debug-Modus und initialisiert die Steuerung für den Münzwurf.
      * @param player1 Der erste Spieler
      * @param player2 Der zweite Spieler
      */
     public CoinTossController(Player player1, Player player2) {
     	this.player1 = player1;
     	this.player2 = player2;
-    	this.coinTossView = new CoinTossView();
+    	this.view = new CoinTossView();
     	this.isDebugOn = StartController.isDebugOn();
-    	coinTossView.setTossButtonAction(new TossCoinAction());
+    	view.setTossButtonAction(new TossCoinAction());
     }
     
     
@@ -44,10 +45,10 @@ public class CoinTossController {
     private class TossCoinAction implements ActionListener {
         public void actionPerformed(ActionEvent e) {
         	 boolean playerOneStarts = Math.random() < 0.5;
-             coinTossView.setResultText(playerOneStarts ? "Player 1 starts" : "Player 2 starts");
-             coinTossView.setTossButtonText("Start Game");
-             coinTossView.removeTossButtonActionListeners();
-             coinTossView.setTossButtonAction(new StartGameAction(playerOneStarts));
+        	 view.setResultText(playerOneStarts ? "Player 1 starts" : "Player 2 starts");
+        	 view.setTossButtonText("Start Game");
+        	 view.removeTossButtonActionListeners();
+        	 view.setTossButtonAction(new StartGameAction(playerOneStarts));
          }
      }
     
@@ -62,6 +63,7 @@ public class CoinTossController {
         /**
          * \brief Konstruktor der StartGameAction Klasse
          *
+         * Initialisiert die Spielstartaktion basierend darauf, ob Spieler 1 das Spiel beginnt.
          * @param playerOneStarts Boolean-Wert, der angibt, ob Spieler 1 das Spiel beginnt
          */
         public StartGameAction(boolean playerOneStarts) {
@@ -69,9 +71,11 @@ public class CoinTossController {
         }
 
         /**
-         * \brief Startet das Spiel basierend auf dem Debug-Modus
+         * \brief Startet das Spiel basierend auf dem aktuellen Modus
          *
-         * Initialisiert den entsprechenden Controller (Debug oder normal), um das Spiel zu starten.
+         * Je nach Status des Debug-Modus wird entweder der Debug-Controller 
+         * oder der normale GameBoardController initialisiert,um das Spiel zu starten.
+         * Anschließend wird das Münzwurf-Fenster geschlossen.
          */
         public void actionPerformed(ActionEvent e) {
         	if (isDebugOn) {
@@ -79,7 +83,7 @@ public class CoinTossController {
         	} else {
         		new GameBoardController(player1, player2, playerOneStarts);
         		}
-            coinTossView.disposeWindow();
+        	view.disposeWindow();
         }
     }
 }
