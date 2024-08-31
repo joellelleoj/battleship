@@ -129,7 +129,7 @@ public class StartView implements ViewIF {
      */
 	private Border createBorder() {
 		ImageIcon icon = new ImageIcon(Main.class.getResource("/battleship/resources/heart.png"));
-        Image resizedImage = icon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+        Image resizedImage = icon.getImage().getScaledInstance(38, 40, Image.SCALE_SMOOTH);
         ImageIcon resizedIcon = new ImageIcon(resizedImage);
         Border border =  BorderFactory.createMatteBorder(40, 40, 40, 40, resizedIcon);
         return border;
