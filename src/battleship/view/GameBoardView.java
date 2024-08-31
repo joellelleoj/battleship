@@ -31,7 +31,7 @@ public class GameBoardView implements ViewIF {
     * @param playerOneName Der Name des ersten Spielers
     * @param playerTwoName Der Name des zweiten Spielers
     */
-    public GameBoardView(String player1Name, String player2Name) {
+    public GameBoardView(String player1, String player2) {
     	window = new JFrame("Battleship");
     	window.setSize(1000, 600);
     	window.setResizable(false);
@@ -129,16 +129,16 @@ public class GameBoardView implements ViewIF {
      * @param playerName Der Name des Spielers, dessen Gitter erstellt wird
      * @return Gibt das erstellte Gitter zurück
      */
-    private JPanel createGridPanel(GridButtonView[][] gridButtons, String playerName) {    	
+    private JPanel createGridPanel(GridButtonView[][] buttons, String name) {    	
     	JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(255, 204, 229));
 
-        JLabel titleLabel = new JLabel(playerName, SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel(name, SwingConstants.CENTER);
         titleLabel.setFont(new Font("Monospaced", Font.BOLD, 24));
         titleLabel.setForeground(new Color(255, 102, 178));
         panel.add(titleLabel, BorderLayout.NORTH);        		
 		
-        JPanel gridPanel = GuiManager.createGridPanel(gridButtons, 10, 10);
+        JPanel gridPanel = GuiManager.createGridPanel(buttons, 10, 10);
 		
 		panel.add(gridPanel, BorderLayout.CENTER);
         return panel;
