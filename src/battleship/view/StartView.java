@@ -30,7 +30,7 @@ public class StartView implements ViewIF {
 		
 		window = new JFrame("Battleship");
 		window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		window.setSize(988, 600);
+		window.setSize(1000, 600);
 		window.setResizable(false);
 		window.getContentPane().setBackground(new Color(255, 204, 229));
 		window.setLocationRelativeTo(null);
@@ -129,7 +129,7 @@ public class StartView implements ViewIF {
      */
 	private Border createBorder() {
 		ImageIcon icon = new ImageIcon(Main.class.getResource("/battleship/resources/heart.png"));
-        Image resizedImage = icon.getImage().getScaledInstance(39, 40, Image.SCALE_SMOOTH);
+        Image resizedImage = icon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
         ImageIcon resizedIcon = new ImageIcon(resizedImage);
         Border border =  BorderFactory.createMatteBorder(40, 40, 40, 40, resizedIcon);
         return border;
