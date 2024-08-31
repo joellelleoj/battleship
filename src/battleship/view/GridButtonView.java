@@ -54,6 +54,7 @@ public class GridButtonView {
         switch (state) {
             case HIT:
                 button.setIcon(GuiManager.createImageIcon(width, height));
+                button.setBackground(Color.WHITE);
                 button.setEnabled(false);
                 break;
             case MISS:
