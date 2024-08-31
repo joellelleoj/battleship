@@ -19,6 +19,10 @@ public class StartView implements ViewIF {
 	private JButton rulesButton;
 	private JButton exitButton;
 	
+	Toolkit toolkit = Toolkit.getDefaultToolkit();
+    int screenDPI = toolkit.getScreenResolution();
+    double scale = (double) screenDPI / 96.0;
+	
 	/**
 	 * \brief Konstruktor der StartView Klasse
 	 * 
@@ -27,10 +31,10 @@ public class StartView implements ViewIF {
 	 * Fügt ein Bild und einen Rand aus einem Bild hinzu.
 	 */
 	public StartView() {
-		
+        
 		window = new JFrame("Battleship");
 		window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		window.setSize(1000, 600);
+		window.setSize((int) (1000 * scale), (int) (600 * scale));
 		window.setResizable(false);
 		window.getContentPane().setBackground(new Color(255, 204, 229));
 		window.setLocationRelativeTo(null);
@@ -39,19 +43,19 @@ public class StartView implements ViewIF {
 		JLabel titelLabel = new JLabel("BATTLESHIP GAME");
 		titelLabel.setFont(new Font("Monospaced", Font.BOLD, 50));
 		titelLabel.setForeground(new Color(255,102,178));
-		titelLabel.setBounds(400, 70, 800, 50);
+		titelLabel.setBounds((int) (400 * scale), (int) (70 * scale), (int) (800 * scale), (int) (50 * scale));
 		window.add(titelLabel);
 		
 		JLabel label = new JLabel("Please Select:");
 		label.setFont(new Font("Monospaced", Font.BOLD, 28));
 		label.setForeground(new Color(255,102,178));
-		label.setBounds(530, 150, 800, 40);
+		label.setBounds((int) (530 * scale), (int) (150 * scale), (int) (800 * scale), (int) (40 * scale));
 		window.add(label);
 		
-		playButton = createButton("Play", 400, 230);		
-		debugButton = createButton("Debug Off", 400, 350);
-		rulesButton = createButton("Rules", 680, 230);
-		exitButton = createButton("Exit", 680, 350);
+		playButton = createButton("Play", (int) (400 * scale), (int) (230 * scale));		
+		debugButton = createButton("Debug Off", (int) (400 * scale), (int) (350 * scale));
+		rulesButton = createButton("Rules", (int) (680 * scale), (int) (230 * scale));
+		exitButton = createButton("Exit", (int) (680 * scale), (int) (350 * scale));
 		
 		window.add(playButton);
 		window.add(debugButton);
@@ -59,9 +63,8 @@ public class StartView implements ViewIF {
 		window.add(exitButton);
 		
 		JLabel picture = new JLabel(new ImageIcon(Main.class.getResource("/battleship/resources/boat.png")));
-		picture.setBounds(125, 175, 200, 200);
+		picture.setBounds((int) (125 * scale), (int) (175 * scale), (int) (200 * scale), (int) (200 * scale));
 		window.add(picture);
-        
 
         JPanel panel = (JPanel) window.getContentPane();
         panel.setBorder(createBorder());
@@ -105,7 +108,7 @@ public class StartView implements ViewIF {
 	private JButton createButton(String text, int x, int y) {
 		JButton button = GuiManager.createButton(text, 30);
 		button.setBorder(BorderFactory.createLineBorder(new Color(255,102,178), 2));
-		button.setBounds(x, y, 220, 80);
+		button.setBounds(x, y, (int) (220 * scale), (int) (80 * scale));
 		return button;
 	}
 
@@ -127,12 +130,15 @@ public class StartView implements ViewIF {
      * Implementiert einen Rand (Border) für das Fenster
      * aus einem Bild.
      */
-	private Border createBorder() {
+	private Border createBorder() { 
+        int imageSize = (int) (40 * scale); 
+        int borderSize = (int) (40 * scale);
+        
 		ImageIcon icon = new ImageIcon(Main.class.getResource("/battleship/resources/heart.png"));
-        Image resizedImage = icon.getImage().getScaledInstance(38, 40, Image.SCALE_SMOOTH);
+        Image resizedImage = icon.getImage().getScaledInstance(imageSize, imageSize, Image.SCALE_SMOOTH);
         ImageIcon resizedIcon = new ImageIcon(resizedImage);
-        Border border =  BorderFactory.createMatteBorder(40, 40, 40, 40, resizedIcon);
-        return border;
-	}
+        
+        return BorderFactory.createMatteBorder(borderSize, borderSize, borderSize, borderSize, resizedIcon);	
+        }
 
 }
