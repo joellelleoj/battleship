@@ -8,9 +8,9 @@ import java.awt.event.*;
 /**
  * \brief Steuerungsklasse für das Spiel
  *
- * Verwaltet den Spielablauf im Spiel. Sie steuert die Züge der Spieler, 
+ * Verwaltet den gesamten Spielablauf. Sie steuert die Züge der Spieler, 
  * aktualisiert die Anzeige der Benutzeroberfläche, behandelt die Markierungsmodi und beendet das Spiel, 
- * wenn ein Spieler alle gegnerischen Schiffe versenkt hat.
+ * sobald ein Spieler alle gegnerischen Schiffe versenkt hat.
  * @see Player Die Klasse, die die Informationen über die Spieler enthält.
  * @see GameBoardView Die Ansicht, die das Spielfeld darstellt.
  * @see SeePlacementView Die Ansicht, die die Platzierung der Schiffe eines Spielers zeigt.
@@ -24,15 +24,15 @@ public class GameBoardController {
     protected GameBoardView boardView;
     protected boolean player1Turn;
     private boolean isDebugOn;
-    private SeePlacementView currentPlacementView;
+    private SeePlacementView placementView;
     private boolean isMarkingMode = false;
     private boolean isUndoMarkingMode = false;
     
     /**
      * \brief Konstruktor der GameController Klasse
      *
-     * Initialisiert die Spielsteuerung, setzt die Spieler und den Startspieler fest und 
-     * richtet die Spielfeldansicht ein. Das Spiel wird danach sofort gestartet.
+     * Initialisiert die Spielsteuerung, legt die Spieler und den Startspieler fest und 
+     * richtet die Spielfeldansicht ein. Das Spiel beginnt sofort nach der Initialisierung.
      * @param playerOne Der erste Spieler
      * @param playerTwo Der zweite Spieler
      * @param playerOneStarts Boolean-Wert, der angibt, ob Spieler 1 das Spiel beginnt
@@ -86,14 +86,14 @@ public class GameBoardController {
      * Sie verarbeitet den Klick basierend auf dem aktuellen Spielzustand und aktualisiert 
      * das Spielfeld entsprechend.
      *
-     * @param currentPlayer Der aktuelle Spieler, der den Klick ausführt
+     * @param player Der aktuelle Spieler, der den Klick ausführt
      * @param opponent Der Gegner des aktuellen Spielers
      * @param buttons Das Gitter der Schaltflächen des aktuellen Spielers
      * @param row Die Zeile des geklickten Feldes
      * @param col Die Spalte des geklickten Feldes
      * @pre Das Spiel muss aktiv sein und der Spieler muss an der Reihe sein
      */
-    private void playerMoves(Player currentPlayer, Player opponent, GridButtonView[][] buttons, int row, int col) {        
+    private void playerMoves(Player player, Player opponent, GridButtonView[][] buttons, int row, int col) {        
         Cell cell = opponent.getGrid().getCell(row, col);
 
         if (isMarkingMode) {
@@ -108,8 +108,8 @@ public class GameBoardController {
             	}
             } else {
             if (cell.isHit()) return;
-            handleAttack(currentPlayer, opponent, buttons[row][col], cell);
-            checkGameStatus(currentPlayer);
+            handleAttack(player, opponent, buttons[row][col], cell);
+            checkGameStatus(player);
         }
     }
     
@@ -119,20 +119,20 @@ public class GameBoardController {
      * Führt einen Angriff auf das gewählte Feld aus, aktualisiert den Status der Zelle
      * und überprüft, ob das Spiel gewonnen wurde.
      *
-     * @param currentPlayer Der aktuelle Spieler, der den Angriff durchführt
+     * @param player Der aktuelle Spieler, der den Angriff durchführt
      * @param opponent Der Gegner, dessen Zelle angegriffen wird
      * @param button Die Schaltfläche, die den Status der Zelle anzeigt
      * @param cell Die Zelle, die angegriffen wird
      */
-    private void handleAttack(Player currentPlayer, Player opponent, GridButtonView button, Cell cell) {
+    private void handleAttack(Player player, Player opponent, GridButtonView button, Cell cell) {
         if (cell.isHit()) return;
         
         cell.hit();
         
         if (cell.hasShip()) {
             button.setButtonState(GridButtonView.ButtonState.HIT, 30, 30);
-            boardView.setActionDescription(cell.getShip().isSunk() ? currentPlayer.getName() + " sunk a ship" : currentPlayer.getName() + " hit a ship");
-            currentPlayer.incrementHitCount();
+            boardView.setActionDescription(cell.getShip().isSunk() ? player.getName() + " sunk a ship" : player.getName() + " hit a ship");
+            player.incrementHitCount();
         } else {
             button.setButtonState(GridButtonView.ButtonState.MISS, 30, 30);
             boardView.setActionDescription("Miss");
@@ -168,16 +168,17 @@ public class GameBoardController {
      * \brief Zeigt die Platzierung der Schiffe des aktuellen Spielers an
      *
      * Öffnet eine neue Ansicht, die die Platzierung der Schiffe des aktuellen Spielers zeigt.
+     * Diese Ansicht schließt sich automatisch, wenn der Spielzug gewechselt wird.
      */
     private void showPlacementView(Player player) {
-        if (currentPlacementView == null) {
-            SeePlacementView placementView = new SeePlacementView(boardView, player.getName());
-            new SeePlacementController(placementView, player);
-            currentPlacementView = placementView;
+        if (placementView == null) {
+            SeePlacementView currentPlacementView = new SeePlacementView(boardView, player.getName());
+            new SeePlacementController(currentPlacementView, player);
+            placementView = currentPlacementView;
 
-            currentPlacementView.getWindow().addWindowListener(new WindowAdapter() {
+            placementView.getWindow().addWindowListener(new WindowAdapter() {
                 public void windowClosing(WindowEvent e) {
-                    currentPlacementView = null;
+                	placementView = null;
                 }
             });
         }
@@ -187,10 +188,10 @@ public class GameBoardController {
      * \brief Überprüft den Spielstatus nach einem Zug
      *
      * Prüft, ob der aktuelle Spieler das Spiel gewonnen hat und wechselt den Spielzug, wenn nicht.
-     *
+     * Falls der Debug-Modus aktiv ist, erfolgt kein automatischer Zugwechsel.
      * @param currentPlayer Der aktuelle Spieler, der seinen Zug abgeschlossen hat
      */
-    private void checkGameStatus(Player currentPlayer) {
+    protected void checkGameStatus(Player currentPlayer) {
         if (currentPlayer.hasWon()) {
             endGame(currentPlayer.getName() + " Wins");
         } else if (!isDebugOn) {
@@ -204,14 +205,13 @@ public class GameBoardController {
      *
      * Wechselt die Spielzuganzeige und aktiviert das Gitter des Spielers, 
      * der an der Reihe ist, während das Gitter des anderen Spielers deaktiviert wird.
-     *
      * @post Der Spielzug wechselt zum anderen Spieler
      */
     protected void switchTurn() {
         player1Turn = !player1Turn;
-        if (currentPlacementView != null) {
-            currentPlacementView.getWindow().dispose();
-            currentPlacementView = null; 
+        if (placementView != null) {
+        	placementView.getWindow().dispose();
+        	placementView = null; 
         }
         updateTurnIndicator();
         updateGridStates();
