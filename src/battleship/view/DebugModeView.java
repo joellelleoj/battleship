@@ -24,7 +24,7 @@ public class DebugModeView implements ViewIF {
      *
      * Initialisiert das Fenster und die zugehörigen GUI-Komponenten für den Debug-Modus.
      */
-    public DebugModeView(GameBoardView gameBoardView) {
+    public DebugModeView(GameBoardView view) {
     	
         window = new JFrame("Debug Options");
         window.setResizable(false); 
@@ -33,8 +33,8 @@ public class DebugModeView implements ViewIF {
         window.setLayout(new BoxLayout(window.getContentPane(), BoxLayout.Y_AXIS));
     	window.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         
-        int x = gameBoardView.getWindow().getX() + gameBoardView.getWindow().getWidth();
-        int y = gameBoardView.getWindow().getY();
+        int x = view.getWindow().getX() + view.getWindow().getWidth();
+        int y = view.getWindow().getY();
         window.setLocation(x + 10, y + 50);
 
         switchTurnButton = createButton("Switch Player");
