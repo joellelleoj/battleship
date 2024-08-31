@@ -71,8 +71,8 @@ public class Player {
      * @post Wenn das Schiff erfolgreich platziert wird, ist es auf dem Spielfeld des Spielers sichtbar und
      *       das Schiff wird in dem Stack der Schiffsplatzierungen aufgenommen.
      */
-    public boolean placeShip(Ship ship, int startRow, int startCol, boolean isHorizontal) {
-        return grid.placeShip(ship, startRow, startCol, isHorizontal);
+    public boolean placeShip(Ship ship, int row, int col, boolean isHorizontal) {
+        return grid.placeShip(ship, row, col, isHorizontal);
     }
 
     
