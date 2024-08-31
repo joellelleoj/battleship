@@ -15,8 +15,8 @@ import battleship.view.ShipPlacementView;
  * \brief Steuerung für die Schiffsplatzierung
  *
  * Steuert die Logik für die Platzierung von Schiffen auf dem Spielfeld.
- * Sie verwaltet die Platzierung der Schiffe durch die Spieler, die Drehung der Schiffe, das Rückgängigmachen der letzten Platzierung
- * und das Bestätigen der Platzierung, bevor das Spiel beginnt.
+ * Sie verwaltet die Platzierung der Schiffe durch die Spieler, die Drehung der Schiffe, 
+ * das Rückgängigmachen der letzten Platzierung und das Bestätigen der Platzierung, bevor das Spiel beginnt.
  * @see ShipPlacementView Die Ansicht, die die Benutzeroberfläche für die Schiffsplatzierung darstellt.
  * @see Player Die Modellklasse, die die Spieler des Spiels repräsentiert.
  */
@@ -63,14 +63,13 @@ public class ShipPlacementController {
      * \brief Initialisiert die Steuerelemente der Ansicht
      *
      * Setzt die ActionListener für die Gitter-Schaltflächen und die Steuerungsschaltflächen 
-     * (Drehen, Rückgängig, Bestätigen).
      * @param view Die Ansicht, die initialisiert werden soll
      */
     private void initController() {
     	GridButtonView[][] gridButtons = view.getGridButtons();
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                gridButtons[i][j].getButton().addActionListener(createPlacementActionListener(i, j));           
+                gridButtons[i][j].getButton().addActionListener(placementActionListener(i, j));           
                 }
         }
         view.getButton("rotateButton").addActionListener(e -> rotate());
@@ -141,7 +140,7 @@ public class ShipPlacementController {
      * @param col Die Spalte, in der das Schiff platziert werden soll
      * @return Ein ActionListener, der die Schiffsplatzierung handhabt
      */
-    private ActionListener createPlacementActionListener(int row, int col) {
+    private ActionListener placementActionListener(int row, int col) {
         return e -> {
         	if (currentShipIndex >= shipSizes.length) {
         		GuiManager.optionPane();              
