@@ -91,9 +91,9 @@ public class Cell {
      * @param grid Das Gitter, das die Zelle und die umliegenden Zellen enthält
      * @return True, wenn die Zelle verfügbar ist, sonst False
      */
-    public boolean isAvailableForPlacement(Cell[][] grid) {
+    public boolean availableCell(Cell[][] grid) {
         if (hasShip()) return false;
-        return isSurroundingAreaClear(grid);
+        return surroundingArea(grid);
     }
 
     /**
@@ -103,13 +103,13 @@ public class Cell {
      * @param grid Das Gitter, das die Zellen enthält
      * @return True, wenn das umliegende Gebiet frei von Schiffen ist, sonst False
      */
-    private boolean isSurroundingAreaClear(Cell[][] grid) {
+    private boolean surroundingArea(Cell[][] grid) {
         int[] directions = {-1, 0, 1};
         for (int i : directions) {
             for (int j : directions) {
                 int x = row + i;
                 int y = col + j;
-                if (isWithinBounds(x, y, grid.length) && grid[x][y].hasShip()) {
+                if (withinBounds(x, y, grid.length) && grid[x][y].hasShip()) {
                     return false;
                 }
             }
@@ -127,7 +127,7 @@ public class Cell {
      * @param gridSize Die Größe des Gitters
      * @return True, wenn die Position innerhalb der Grenzen liegt, sonst False
      */
-    private boolean isWithinBounds(int row, int col, int gridSize) {
+    private boolean withinBounds(int row, int col, int gridSize) {
         return row >= 0 && row < gridSize && col >= 0 && col < gridSize;
     }
 }
