@@ -1,8 +1,6 @@
 package battleship.controller;
 
-import battleship.view.GameOverView;
-import battleship.view.StartView;
-
+import battleship.view.*;
 import java.awt.Window;
 import javax.swing.JFrame;
 
@@ -11,7 +9,8 @@ import javax.swing.JFrame;
  * \brief Steuerung für das Game-Over-Fenster
  *
  * Verwaltet die Logik und Benutzerinteraktionen im Game-Over-Fenster.
- * Sie bietet eine Schaltfläche zum Beenden des Spiels und zum Neustart des Spiels durch Rückkehr zur Startansicht.
+ * Sie bietet eine Schaltfläche zum Beenden des Spiels und 
+ * zum Neustart des Spiels durch Rückkehr zur Startansicht.
  * @see GameOverView Die Ansichtsklasse für das Game-Over-Fenster.
  */
 public class GameOverController {
@@ -25,7 +24,7 @@ public class GameOverController {
      */
     public GameOverController(String winnerName) {
         this.view = new GameOverView(winnerName);
-        view.getButton("finishButton").addActionListener(e -> ExitButtonListener());
+        view.getButton("finishButton").addActionListener(e -> exitButtonListener());
     }
 
     
@@ -35,7 +34,7 @@ public class GameOverController {
      * Die Methode wird ausgeführt, wenn der Benutzer auf die Exit-Schaltfläche klickt.
      * Sie setzt den Debug-Modus zurück, schließt alle offenen Fenster und öffnet die Startansicht.
      */
-    private void ExitButtonListener() {
+    private void exitButtonListener() {
         StartController.setDebugMode(false);
         for (Window window : Window.getWindows()) {
             if (window instanceof JFrame) {
