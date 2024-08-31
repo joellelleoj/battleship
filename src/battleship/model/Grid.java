@@ -12,7 +12,7 @@ import java.util.Stack;
  */
 public class Grid {
 	private Cell[][] cells = new Cell[10][10];
-    private final Stack<Ship> shipPlacementHistory;
+    private final Stack<Ship> placementHistory;
 	
     
 	 /**
@@ -23,7 +23,7 @@ public class Grid {
      * Außerdem wird ein Stack für die platzierten Schiffe erstellt.
      */
 	public Grid() {
-        shipPlacementHistory = new Stack<>();
+		placementHistory = new Stack<>();
 		for (int row = 0; row < 10; row++) {
 			for (int col = 0; col < 10; col++) {
 				cells[row][col] = new Cell(row, col);
@@ -59,17 +59,17 @@ public class Grid {
      * @post Das Schiff wird auf dem Gitter platziert, wenn der Platz frei ist und
      * 		 in den Stack aufgenommen. Sonnst bleibt der Zustand des Gitters unverändert.
      */
-	public boolean placeShip(Ship ship, int startRow, int startCol, boolean isHorizontal) {
-        if (canPlaceShip(ship.getSize(), startRow, startCol, isHorizontal)) {
+	public boolean placeShip(Ship ship, int row, int col, boolean isHorizontal) {
+        if (canPlaceShip(ship.getSize(), row, col, isHorizontal)) {
             for (int i = 0; i < ship.getSize(); i++) {
                 if (isHorizontal) {
-                    cells[startRow][startCol + i].setShip(ship);
+                    cells[row][col + i].setShip(ship);
                 } else {
-                    cells[startRow + i][startCol].setShip(ship);
+                    cells[row + i][col].setShip(ship);
                 }
             }
-            ship.setPosition(startRow, startCol, isHorizontal);
-            shipPlacementHistory.push(ship);
+            ship.setPosition(row, col, isHorizontal);
+            placementHistory.push(ship);
             return true;
         }
         return false;
@@ -85,8 +85,8 @@ public class Grid {
      * 		 und die Zellen werden freigegeben. 
      */
 	public void removeLastPlacedShip() {
-        if (!shipPlacementHistory.isEmpty()) {
-            Ship lastShip = shipPlacementHistory.pop();
+        if (!placementHistory.isEmpty()) {
+            Ship lastShip = placementHistory.pop();
             for (int i = 0; i < lastShip.getSize(); i++) {
                 int row = lastShip.isHorizontal() ? lastShip.getStartRow() : lastShip.getStartRow() + i;
                 int col = lastShip.isHorizontal() ? lastShip.getStartCol() + i : lastShip.getStartCol();
@@ -110,16 +110,16 @@ public class Grid {
      * @pre Die Zellen müssen innerhalb der Gittergrenzen liegen und die umliegenden Zellen frei sein
      * @post Liefert True zurück, wenn der Platz für das Schiff verfügbar ist
      */
-	private boolean canPlaceShip(int size, int startRow, int startCol, boolean isHorizontal) {
+	private boolean canPlaceShip(int size, int row, int col, boolean isHorizontal) {
         if (isHorizontal) {
-            if (startCol + size > 10) return false;
+            if (col + size > 10) return false;
             for (int i = 0; i < size; i++) {
-                if (!cells[startRow][startCol + i].isAvailableForPlacement(cells)) return false;
+                if (!cells[row][col + i].availableCell(cells)) return false;
             }
         } else {
-            if (startRow + size > 10) return false;
+            if (row + size > 10) return false;
             for (int i = 0; i < size; i++) {
-                if (!cells[startRow + i][startCol].isAvailableForPlacement(cells)) return false;
+                if (!cells[row + i][col].availableCell(cells)) return false;
             }
         }
         return true;
