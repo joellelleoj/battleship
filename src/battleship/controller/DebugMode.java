@@ -70,8 +70,10 @@ public class DebugMode extends GameBoardController{
      * @param currentPlayer Der Spieler, der den automatischen Sieg erhält
      */
 	private void autoWin(Player currentPlayer) {
-			 endGame(currentPlayer.getName() + " Wins");	
-	}
+		while(currentPlayer.getHitCount() < 30) {
+			currentPlayer.incrementHitCount();
+		}
+		checkGameStatus(currentPlayer);
 	
 	  /**
      * \brief Wendet den Nebel auf das Spielfeld an
